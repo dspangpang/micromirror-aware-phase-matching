@@ -1,5 +1,7 @@
 # Micromirror-aware phase matching for projector-induced error correction in high-precision fringe projection profilometry
 
+**English** · [简体中文](README.zh-CN.md)
+
 Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Shenzhen Lv, Qun Hao, and Shaohui Zhang
 
 Assigning fringe phase on the input pixel grid can bias reconstructed depth when the physical micromirror centres lie on a different grid. We model how this mismatch propagates through triangulation and correct it using fringes designed at the mirror centres and four-neighbour phase matching.

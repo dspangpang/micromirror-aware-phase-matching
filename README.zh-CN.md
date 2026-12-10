@@ -1,0 +1,70 @@
+# Micromirror-aware phase matching for projector-induced error correction in high-precision fringe projection profilometry
+
+[English](README.md) · **简体中文**
+
+Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Shenzhen Lv, Qun Hao, and Shaohui Zhang
+
+在条纹投影轮廓术中，当输入像素的位置与实际微镜中心不重合时，按输入像素位置赋相会使重建深度产生偏差。本文建立模型，描述这一位置错配如何通过三角测量传递到深度，并通过微镜中心赋相和四邻域相位匹配校正偏差。
+
+![图 1. 输入像素与微镜中心的位置错配如何改变三角测量所用的投影光线](assets/figure1.jpg)
+
+[按论文图表查找实验](experiments/README.md) · [Blender 仿真环境](blender-sim/PAPER_VERSION.md) · [实物数据下载](#实物数据下载)
+
+## 安装与快速示例
+
+在 Linux 上使用 Python 3.10，从仓库根目录运行以下命令。每个示例都写入一个新的输出目录。各章节的命令用于计算论文图表对应的数值结果。
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r experiments/requirements.txt -e ./code
+python code/verify.py --output build/check
+```
+
+CPU 自检会验证相位恢复、三角测量和平面拟合，成功后输出 `PASS`。以下示例也在 CPU 上运行，生成图 5 中五种条纹方向的首帧灰度图和灰度剖面。
+
+```bash
+python experiments/section_4_2_1/figure5.py --output build/figure5
+```
+
+`first_frame.csv` 保存首帧灰度图的数据。在 `profiles.csv` 中，可以沿微镜中心的位置坐标（`s_over_T`）比较目标正弦曲线与两种赋相方式给出的灰度值。五个方向均取同一组 35 面微镜。三个 CSV 文件都保存在 `build/figure5/`。
+
+## 复现图 2
+
+使用 Blender 4.5.3 LTS 和 NVIDIA OptiX。将 `blender` 加入 `PATH`，或将 `BLENDER_BIN` 设为 Blender 可执行文件的路径。仓库已包含场景、平面模型和条纹参数。
+
+```bash
+python experiments/section_2_1/run.py --output build/figure2
+```
+
+该命令生成两种赋相方式的条纹序列，在 Blender 中渲染相机图像，再将式（1）的预测值与两种重建所得的深度差进行比较。`build/figure2/rms.csv` 包含 112 组 RMS 对比，同目录的 `points.csv` 包含 28,672 条逐像素记录。[基准工况的运行方法与光学参数](experiments/section_2_1/README.md)
+
+## 复现表 1
+
+在仓库根目录创建 `data/`，将[实物实验包](#实物数据下载)原样放入其中。命令直接读取 ZIP 中的原始相机帧、标定参数和掩膜（mask），在 CPU 上重建全部六个物体，再对其中三个量具进行拟合。复现表 1 只需这一个数据包。
+
+```bash
+python experiments/section_4_3_2/from_frames.py --data-root data/physical-experiments.zip --output build/measured
+```
+
+表 1 的两部分分别保存在 `build/measured/table1/table1.csv` 和同目录的 `table1_terraces.csv`。同一次运行还会输出图 3 的带符号残差和跨度、图 4 的按相机像素索引的点云和局部区域像素数，以及六个物体在两种方法下共同有效的像素掩膜。图 7 使用的原始评估区域（ROI）也包含在 ZIP 中。[量具拟合与表 1 核对](experiments/section_2_2_1/README.md) · [六个物体的重建流程与输出](experiments/section_4_3_2/README.md)
+
+## 实物数据下载
+
+| 数据包 | 内容与用途 |
+| --- | --- |
+| <!-- drive:physical-experiments.zip -->[physical-experiments.zip](https://drive.google.com/file/d/1srB4acS0oFmwnTz8qEKItecvUP9wvYID/view?usp=drivesdk)<!-- /drive --> · 496 MB | 用于表 1 及图 3、4、7。包含 288 张原始相机帧、相机原始分辨率下的 ROI 掩膜、量具标签、标定所得的几何参数、投影输入和采集配置。 |
+| <!-- drive:physical-calibration.zip -->[physical-calibration.zip](https://drive.google.com/file/d/1Tqv8qOyaHoJ_39gAohz2NbVRzDLcfHUW/view?usp=drivesdk)<!-- /drive --> · 1.33 GB | 包含 10 个标定板位姿下的 430 张原始标定帧，以及帧顺序、采集配置和投影输入。[按标定视图整理原始帧](experiments/section_4_3_2/README.md#prepare-the-calibration-views) |
+
+[数据包 SHA-256 校验值](experiments/archives.sha256)
+
+## 仓库结构
+
+| 目录 | 内容 |
+| --- | --- |
+| [`code/`](code/README.md) | 条纹生成、相位解码、三角测量和量具拟合的共用 Python 算法 |
+| [`blender-sim/`](blender-sim/PAPER_VERSION.md) | 论文使用的 Blender/Cycles 仿真器和可独立运行的示例场景 |
+| [`experiments/`](experiments/README.md) | 按论文章节组织的实验参数与复现命令 |
+| [`source-data/`](source-data/README.md) | 用于核对重算结果的论文参考数值 |
+
+实物实验从 `data/` 读取下载的数据包，各复现命令将新结果写入 `build/`。仓库还包含[图 1 原理图](assets/figure1.jpg)和[重建测试](tests/)。
