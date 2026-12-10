@@ -1,0 +1,53 @@
+{
+  "id": "Fig2/angle_0/centre",
+  "adapter": "bmp",
+  "sampling": {
+    "seed": 0,
+    "use_animated_seed": false,
+    "adaptive_sampling": false,
+    "samples": 2048,
+    "device": "GPU",
+    "blender_version": "4.5.3 LTS",
+    "denoising": false,
+    "resolution": [
+      4096,
+      3000
+    ]
+  },
+  "device": {
+    "requested_gpu": true,
+    "requested_backend": "",
+    "name_filters": [],
+    "device": "GPU",
+    "backend": "OPTIX",
+    "devices": [
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "attempts": [],
+    "fallback_reason": null,
+    "compositor_device": "CPU"
+  },
+  "frames": [
+    {
+      "texture": "proj_00000.bmp",
+      "projector_sha256": "88d4f66a604ff0ad0e869f053426ced17e1c22ce5fcb0225f930c428aa46eb10",
+      "camera_sha256": "4b3753b058e890e25242293b920d30767b3e565cb57bffb5d7110191580032b8"
+    },
+    {
+      "texture": "proj_00001.bmp",
+      "projector_sha256": "8e69655847f793eb728f1f89489584cb6fec0393d3ae6a929730b48fda29e9a0",
+      "camera_sha256": "27ad974e5afba5d29409c927060a69b9f44211dc788863152926e66a5cdaafbe"
+    },
+    {
+      "texture": "proj_00002.bmp",
+      "projector_sha256": "db4c4e251f74fc35697e55be749c92e13891b310a4b9dcf3f222a5ee08f77011",
+      "camera_sha256": "fce59ec3daee20b3ff44fea228cc9bd5010d728339202a4601ec7404220598a6"
+    },
+    {
+      "texture": "proj_00003.bmp",
+      "projector_sha256": "7dfc6f02d0696f10505885abd7bd41bed306b52b8856ed94d9f23f92734595a2",
+      "camera_sha256": "77385e161f89960ae6a0413d93e75b684615297ef37fa297886777747c4ebd5d"
+    }
+  ],
+  "original_manifest_sha256": "50accf31c2578c13ea6d2e06ab17f0ee4ff22bc90aa0bd9fb55d8d16803989e4"
+}

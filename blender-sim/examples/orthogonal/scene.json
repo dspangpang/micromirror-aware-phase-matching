@@ -1,0 +1,102 @@
+{
+  "schema": "dmd-sim.scene.v1",
+  "camera": {
+    "resolution": [
+      512,
+      512
+    ],
+    "pixel_pitch_um": 10.0,
+    "focal_length_mm": 10.0,
+    "position_m": [
+      0.16,
+      0,
+      0.65
+    ],
+    "look_at_m": [
+      0,
+      0,
+      0
+    ]
+  },
+  "projector": {
+    "type": "orthogonal",
+    "resolution": [
+      640,
+      480
+    ],
+    "pixel_pitch_um": 7.56,
+    "focal_length_mm": 6.0,
+    "position_m": [
+      -0.12,
+      0,
+      0.65
+    ],
+    "look_at_m": [
+      0,
+      0,
+      0
+    ]
+  },
+  "patterns": {
+    "kind": "sinusoidal",
+    "period_px": 48.0,
+    "phase_steps": 4,
+    "axis": "x"
+  },
+  "target": {
+    "asset": "../../assets/models/sphere.obj",
+    "center_world_m": [
+      0,
+      0,
+      0
+    ],
+    "material": {
+      "albedo": 0.8,
+      "roughness": 1.0,
+      "metallic": 0.0,
+      "use_ply_brdf": false
+    }
+  },
+  "render": {
+    "samples": 32,
+    "use_gpu": false,
+    "threads": 2,
+    "denoising": false,
+    "projector_energy": 4.0,
+    "projector_texture_interpolation": "Closest",
+    "bounce_level": "off",
+    "save_float_exr": true,
+    "projector_psf": {
+      "model": "gaussian",
+      "sigma_px": 1.0,
+      "subsamples_per_pixel": 32,
+      "boundary": "constant",
+      "sigma_unit": "source_pixel"
+    }
+  },
+  "capture": {
+    "projector_image_format": "PNG",
+    "save_depth": true,
+    "save_pointcloud": true
+  },
+  "visualization": {
+    "camera_model": {
+      "enabled": true,
+      "path": "../../assets/models/camera.obj",
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ]
+    },
+    "projector_model": {
+      "enabled": true,
+      "path": "../../assets/models/projector.obj",
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Python dependencies for numerical reproduction. Install Blender separately.
+-r ../code/requirements.txt
+opencv-python==4.13.0.92

@@ -1,0 +1,153 @@
+{
+  "id": "Fig2/sigma_p_0p4/nominal",
+  "adapter": "bmp",
+  "sampling": {
+    "seed": 0,
+    "use_animated_seed": false,
+    "adaptive_sampling": false,
+    "samples": 2048,
+    "device": "GPU",
+    "blender_version": "4.5.3 LTS",
+    "denoising": false,
+    "resolution": [
+      4096,
+      3000
+    ]
+  },
+  "device": {
+    "requested_gpu": true,
+    "requested_backend": "",
+    "name_filters": [],
+    "device": "GPU",
+    "backend": "OPTIX",
+    "devices": [
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "attempts": [],
+    "fallback_reason": null,
+    "compositor_device": "CPU"
+  },
+  "frames": [
+    {
+      "texture": "proj_00000.bmp",
+      "projector_sha256": "b861241d32c9469fcceeb3e3248532dd2e30de09b4937248e12f84519db8fc4d",
+      "camera_sha256": "a84332eb498bc04eb783e07ced59608fdab8ed2687d59ea65fbbfb6443bc4003"
+    },
+    {
+      "texture": "proj_00001.bmp",
+      "projector_sha256": "166d2046bd09aa595e92892e49309d0a66adcad0918c7c97f598ae0f46b10e37",
+      "camera_sha256": "82d85f9c1a716135c732896083ce61bc063b68c9816b72f23ae7cfcc8920adb7"
+    },
+    {
+      "texture": "proj_00002.bmp",
+      "projector_sha256": "7eeccc111ffbc7b85e9279dceeff5fc8b555f73e442d39bdee5d2cfaa8741532",
+      "camera_sha256": "7af310993137bc21aca515ca1b73289d557c49eb47f91aaf525f0decb5139b0e"
+    },
+    {
+      "texture": "proj_00003.bmp",
+      "projector_sha256": "eb5f503a1c3cf06f6f016086dd737872df2e66512e885cec71b76aff709ba042",
+      "camera_sha256": "551f77f869bec6feb8e134e3619a2184103a9b8e75f81a1011bbf7a8ee0f3d18"
+    },
+    {
+      "texture": "proj_00004.bmp",
+      "projector_sha256": "75d33aae30879cd614182866cba76e3c8b8a80637ac5047d92dd5b91b0d649b6",
+      "camera_sha256": "d54bd7c1e06d7b6cb97f72c33755ed255dc84e201f557a8c389cc27931991a30"
+    },
+    {
+      "texture": "proj_00005.bmp",
+      "projector_sha256": "515df054850e7b4bb82ac6861ad409e4fc3373ffde69816565cbdc643ebaaeea",
+      "camera_sha256": "81eacc26a85d73da8b7f9c8f47d5967eb92d8596ff85266ce062de28d045dcaf"
+    },
+    {
+      "texture": "proj_00006.bmp",
+      "projector_sha256": "59c388843491e99f3c51c48d9eec0c51ba61cb35b5e8f88fbd0d63856e25ad65",
+      "camera_sha256": "e5f73fd5357f1553a5712f0cb5c7c4725dc4e5072c5ce1ef464f57b9ea28e800"
+    },
+    {
+      "texture": "proj_00007.bmp",
+      "projector_sha256": "4185e0fc8dfe1139487dcff4f036d0175d6203e206d02e0f0a9c363ea6418004",
+      "camera_sha256": "02e8358d2053e694471131e19854731b135e9dbd91b82926f7b5b24d35a94dbd"
+    },
+    {
+      "texture": "proj_00008.bmp",
+      "projector_sha256": "93921dab2cf7821a049d7ac7efd831b429e5b6a8397ba56a2f8421acb260bee3",
+      "camera_sha256": "94508f8f375e9337539aad3dc9889424bda8494c74dfb73972ffbb0a4f87afe2"
+    },
+    {
+      "texture": "proj_00009.bmp",
+      "projector_sha256": "a7e8a4e8f506edc7422e4148c05bd490c179b650aa1d6fe570e84ed779323066",
+      "camera_sha256": "d3ec03a9d58acc6d425a81e9495ce7de28f821ba313fc90ec506dc8025fc8563"
+    },
+    {
+      "texture": "proj_00010.bmp",
+      "projector_sha256": "44d0f71c05ce9b8bc9e8cbe5c89cd8cc592f50769057dc3a84625aab0b07d6c5",
+      "camera_sha256": "8e25fff52d151d8807579330e3202ae39de9dabbb78d4a064f07c03f4b831c5e"
+    },
+    {
+      "texture": "proj_00011.bmp",
+      "projector_sha256": "3b0a1e83aeb69acf3f50ebd01ae2b470f5735c8577b443f13bb6be573df9557e",
+      "camera_sha256": "c9e9cea02bc037bce247b731327d0f52b914463b33e1b72cd8dba94eb6d2c462"
+    },
+    {
+      "texture": "proj_00012.bmp",
+      "projector_sha256": "96c0df87faae1b80faf2a951abb5c55439e78d569e63f53aa4bce05060b5296b",
+      "camera_sha256": "9b459cbdac74c1eb623b2dbf266311de4db91c642594075e6cf813022e633696"
+    },
+    {
+      "texture": "proj_00013.bmp",
+      "projector_sha256": "20aa0c5072a6d38a5f41bdb1c0b5a640bd101683abb10f72a1201dea0eae94c3",
+      "camera_sha256": "c01687cb34a3202c2d9dd7a91d9871b28e8705d74ef281c5ba206c02b475f7c7"
+    },
+    {
+      "texture": "proj_00014.bmp",
+      "projector_sha256": "3325db771b30edacb88ff0fcdced5b252c7a0bc1f5e012e41b65f7d63ba340cc",
+      "camera_sha256": "1bc4411d8b7fdb4069d253da89c60fbcb1d270341a99ee6fc3063901ec6654df"
+    },
+    {
+      "texture": "proj_00015.bmp",
+      "projector_sha256": "df25ac162a59ae0e17c50cafc34a4ebf7b25d72bf24ad9327dc61b3f9f20ac8b",
+      "camera_sha256": "ceb57dd277e3d7dcd4145836a65eba284936c9b98d2e6bfd8ad2c8faf8de087c"
+    },
+    {
+      "texture": "proj_00016.bmp",
+      "projector_sha256": "7ac7775bbac1fa3ebddd1543d40cf674d9976d873471744f980bd1ca91489f23",
+      "camera_sha256": "eefafb8021550b6bfefed12e16bb2a00393748ed81c0730c0eab91530e613b51"
+    },
+    {
+      "texture": "proj_00017.bmp",
+      "projector_sha256": "9bd51de3aab221030ec22c5e5bfb6ddb186810339443f43ae6af2f0f0a09d44d",
+      "camera_sha256": "5f6694e31eac18dcd0f22fa147eea6f66542c9206d108c0819ec873ae97b35e0"
+    },
+    {
+      "texture": "proj_00018.bmp",
+      "projector_sha256": "53b104df2a915a129ba54954ae42fba9f6cde6b7ff25378f25e8e8f3107cb012",
+      "camera_sha256": "a5f8991d9ae7a6e5dc95381f5bd6d7a80fbe7bccb133efcf85e8dba26e87761f"
+    },
+    {
+      "texture": "proj_00019.bmp",
+      "projector_sha256": "860817db5242dbb84bb42f3c65c2d46f31e7c44f4c54c74d9bfe73c2f28a1b67",
+      "camera_sha256": "89b0395423f7601441acb5e58aa00a8ea2f08ec449f217085a06a9f3b453cf26"
+    },
+    {
+      "texture": "proj_00020.bmp",
+      "projector_sha256": "b05645dc47664d7d31e23b2663cf3b1e8aca3ca6d9fd0be80085b0a18114bb21",
+      "camera_sha256": "e70c35560096fca9f83e52a87b63604567006dc3a7e245adc86745fc0f7a1303"
+    },
+    {
+      "texture": "proj_00021.bmp",
+      "projector_sha256": "a141d3988868912abaf665e59e1fa21e069c65d8e5dcd63226adc4c4b38b1675",
+      "camera_sha256": "7b57e8da4c880affe76f6ac11bb029a472f07726ad3eb7cbdddda07ad657a381"
+    },
+    {
+      "texture": "proj_00022.bmp",
+      "projector_sha256": "1e338158083e1b94bd2ccbb028e956ab936d3a61a5cbb4355a72cd109ba67c7a",
+      "camera_sha256": "219f562f1ee57d1c4fcb563fc6b2bca6f38476d9ffa22fe4943d593a9d070e07"
+    },
+    {
+      "texture": "proj_00023.bmp",
+      "projector_sha256": "abe670cace3fec5fccd0bd7451c384eeb1c9049ebd992ff4304ab62483ec8a57",
+      "camera_sha256": "a0c0e5de5619e4aefa8c2525e7202a93bf7e50277a934a4d8ed9e52595a208f3"
+    }
+  ],
+  "original_manifest_sha256": "4fb0919d61d3afb236d6b88ffe9dacc4989491a5569d1fa2d451afdff6c106d5"
+}

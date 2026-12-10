@@ -1,0 +1,232 @@
+{
+  "schema": "diamond-dmd.complementary-gray.v1",
+  "width": 912,
+  "height": 1140,
+  "coordinate_domain": "diamond_dmd",
+  "phase_shift_steps": 4,
+  "half_brightness": 127.5,
+  "black_index": 0,
+  "white_index": 1,
+  "groups": [
+    {
+      "angle_deg": -45.0,
+      "axis": [
+        0.7071067811865474,
+        -0.7071067811865477
+      ],
+      "period_px": 11.313708498984761,
+      "pattern_design": "diamond_nominal_sine",
+      "projection_origin": -805.0410703808845,
+      "max_projection": 1288.7021087124826,
+      "gray_bits": 8,
+      "start": 2,
+      "count": 13
+    },
+    {
+      "angle_deg": 45.0,
+      "axis": [
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "period_px": 11.313708498984761,
+      "pattern_design": "diamond_nominal_sine",
+      "projection_origin": 0.0,
+      "max_projection": 2094.0967324839603,
+      "gray_bits": 8,
+      "start": 15,
+      "count": 13
+    }
+  ],
+  "frames": [
+    {
+      "kind": "black",
+      "file": "proj_00000.bmp",
+      "sha256": "d7c0778c8528f6a80e640dfc12990dbfc3258ff4fb379d0e1537d61d24e83556"
+    },
+    {
+      "kind": "white",
+      "file": "proj_00001.bmp",
+      "sha256": "bcefc4f654927fc1160d69eeb76d7b5a53bf0bc89dfb500be88c0966a65fb4ba"
+    },
+    {
+      "kind": "phase",
+      "group": 0,
+      "step": 0,
+      "file": "proj_00002.bmp",
+      "sha256": "871c91bf5d91b443fcffc6e02704363a9dfc4762d3c61c86ff852b79d66e6078"
+    },
+    {
+      "kind": "phase",
+      "group": 0,
+      "step": 1,
+      "file": "proj_00003.bmp",
+      "sha256": "29d8ec2201e61377a63222ee7dffeb6ec1cf3b4909d9395d1a3f2ae361604eb3"
+    },
+    {
+      "kind": "phase",
+      "group": 0,
+      "step": 2,
+      "file": "proj_00004.bmp",
+      "sha256": "4783a53751892bd14389c35984a582cdfb86c765849e5391d8f48ee0386ce3ce"
+    },
+    {
+      "kind": "phase",
+      "group": 0,
+      "step": 3,
+      "file": "proj_00005.bmp",
+      "sha256": "09369a1e7997957399dfb01a095f320e5fadb4ceec4f76bbb39642f0949ec770"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 0,
+      "file": "proj_00006.bmp",
+      "sha256": "799f1d118ee820bf8ad9c8cb4fed5c6fcf12abd7f5cb1c7ce2e13e2ee6106384"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 1,
+      "file": "proj_00007.bmp",
+      "sha256": "520a4df773a932d657c0f0c21762fbd4bf9a3dc75f2dcafe63d724204cb29a2c"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 2,
+      "file": "proj_00008.bmp",
+      "sha256": "2aa2758cb2275f4b5b755c805cd43021eb8d0fb2a13291dedd1cd728523c2ab9"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 3,
+      "file": "proj_00009.bmp",
+      "sha256": "909f84fceb1a6a7306b06390395c6cad5534ac0d4e80650404969a8301943044"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 4,
+      "file": "proj_00010.bmp",
+      "sha256": "a87e1e114eaade40372c121661879ca11888dc3555ae6f6000f316d22f18d2e0"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 5,
+      "file": "proj_00011.bmp",
+      "sha256": "d487e4490d21f639eca3c38942cb068cda757da7548a3e6ed7d4757f2cbae1c1"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 6,
+      "file": "proj_00012.bmp",
+      "sha256": "e93e59b0a747e7ef44cdfa9673487c281cf9ced0e8d4deb891dd376240ee9d06"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 0,
+      "bit": 7,
+      "file": "proj_00013.bmp",
+      "sha256": "3f59b7c306fb5b364fa0757996f5bdffa6457c882421f50b2fda59769916d335"
+    },
+    {
+      "kind": "gray_complement",
+      "group": 0,
+      "file": "proj_00014.bmp",
+      "sha256": "72a91a1cafa591afe78cee588a58b542024e22075be724e5ec79edcf9b67916c"
+    },
+    {
+      "kind": "phase",
+      "group": 1,
+      "step": 0,
+      "file": "proj_00015.bmp",
+      "sha256": "dd443384ff0a3335d1ee81ae8e9c9e1dec9dacb9755475a20fe00ff03fb9767b"
+    },
+    {
+      "kind": "phase",
+      "group": 1,
+      "step": 1,
+      "file": "proj_00016.bmp",
+      "sha256": "224badd296012c399fb2af6761bfbdac68742b390ea9d4305eb162b262eb7871"
+    },
+    {
+      "kind": "phase",
+      "group": 1,
+      "step": 2,
+      "file": "proj_00017.bmp",
+      "sha256": "4d43166bff3bd0e661634295d245ef53b7ff05ecc51d24072fe0cd17f88fe1e6"
+    },
+    {
+      "kind": "phase",
+      "group": 1,
+      "step": 3,
+      "file": "proj_00018.bmp",
+      "sha256": "b86f0f7abb208c4e97df0fdcd2ae7ea9be87849d12cb4f3b06ac3ce4630d4a39"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 0,
+      "file": "proj_00019.bmp",
+      "sha256": "be7b2d89c6d304d00b6f28a072d38c8de153f991641b3bf56d6b9b55d0751ba7"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 1,
+      "file": "proj_00020.bmp",
+      "sha256": "6009d9a57849da9356c07ef9a9e7b482afb61c36fb721a26ec358c5129038e4e"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 2,
+      "file": "proj_00021.bmp",
+      "sha256": "c120be00420ac140cf688b3271483a0896967fe0cb5d5e3aacf497ee0bf14e17"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 3,
+      "file": "proj_00022.bmp",
+      "sha256": "870c4178500eb848e42c1c3df5468a72cbbe284a03279d06b3d6ff1135260c1b"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 4,
+      "file": "proj_00023.bmp",
+      "sha256": "22f07e963c86dad889c5e1958345e2bd28140c0d79477ef2cb8777d00f51e49c"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 5,
+      "file": "proj_00024.bmp",
+      "sha256": "fa85360f45d1d13cfdc9c9a7519282008b2f2e4722f4af3e4428367fb78f26e5"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 6,
+      "file": "proj_00025.bmp",
+      "sha256": "210397ff47761ed1a60628424e45eeb48ffe6bc1d2f6d627b2321025ca0f9e33"
+    },
+    {
+      "kind": "gray_bit",
+      "group": 1,
+      "bit": 7,
+      "file": "proj_00026.bmp",
+      "sha256": "f373b0c419c0634ccc00b7691430ffc4a63dc558e321a4fe0ab15906de89d0dc"
+    },
+    {
+      "kind": "gray_complement",
+      "group": 1,
+      "file": "proj_00027.bmp",
+      "sha256": "616738a8b516ca78d3d010b23f97ae470d5e67c94167596c5660a20b817235e8"
+    }
+  ]
+}

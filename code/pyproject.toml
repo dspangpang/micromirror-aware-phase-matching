@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "micromirror-aware-phase-matching"
+version = "0.1.0"
+description = "Phase assignment, reconstruction and gauge evaluation for fringe projection profilometry"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "Pillow>=9", "scipy>=1.9"]
+
+[project.scripts]
+diamond-dmd = "cli:main"
+diamond-dmd-verify = "verify:main"
+
+[tool.setuptools]
+py-modules = ["patterns", "coordinates", "triangulation", "io_utils", "blender_capture", "capture", "simulation", "verify", "cli", "compare", "evaluate", "measured_cloud"]
+
+[tool.setuptools.packages.find]
+include = ["decode", "decode.*", "evaluation", "evaluation.*"]
+
+[tool.setuptools.package-data]
+evaluation = ["source.json", "PROVENANCE.md"]

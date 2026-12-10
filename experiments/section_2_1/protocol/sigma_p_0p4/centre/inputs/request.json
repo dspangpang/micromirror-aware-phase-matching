@@ -1,0 +1,62 @@
+{
+  "schema": "core-sim.render_request.v1",
+  "scene_config": "scene.json",
+  "projector_images": "centre-patterns",
+  "output_dir": "render",
+  "target": {
+    "center_world_m": [
+      0.070596,
+      0,
+      0
+    ],
+    "scale": 0.25,
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "material": {
+      "albedo": 0.7,
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "subsurface": 0.0
+    },
+    "asset": "Plane.obj"
+  },
+  "render": {
+    "samples": 2048,
+    "use_gpu": true,
+    "cycles_device": "",
+    "cycles_device_name": "",
+    "compositor_device": "CPU",
+    "threads": 8,
+    "denoising": false,
+    "pixel_filter": "BOX",
+    "filter_width": 0.01,
+    "save_float_exr": true,
+    "projector_energy": 1.2,
+    "projector_texture_interpolation": "Closest",
+    "bounce_level": "off",
+    "environment_light": {
+      "enabled": false,
+      "strength": 0.0
+    },
+    "projector_psf": {
+      "model": "gaussian",
+      "sigma_px": 0.4,
+      "sigma_unit": "carrier_pixel",
+      "subsamples_per_pixel": 32,
+      "boundary": "constant"
+    }
+  },
+  "capture": {
+    "projector_image_format": "PNG",
+    "save_depth": false,
+    "save_pointcloud": false
+  },
+  "visualization": {},
+  "variant": {
+    "name": "dmd-structured-light-sim",
+    "settings": {}
+  }
+}

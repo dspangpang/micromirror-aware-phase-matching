@@ -1,0 +1,194 @@
+{
+  "schema": "dmd-sim.calibration.v1",
+  "pixel_coordinate_contract": "opencv_integer_centers_v1",
+  "translation_unit": "meter",
+  "device_axes": "x_right_y_down_z_forward",
+  "calibration_result_source": "blender_ground_truth",
+  "projector_coordinate_domain": "blender_projector_raster",
+  "scene_config_sha256": "8f070d64f0e41e44168648e19b3639eb62f7d0ebb6b6d64bea0cd93b02c5ae4d",
+  "reference_camera": "camera_000",
+  "devices": {
+    "camera_000": {
+      "kind": "camera",
+      "image_size": [
+        4096,
+        3000
+      ],
+      "K": {
+        "type_id": "opencv-matrix",
+        "rows": 3,
+        "cols": 3,
+        "dt": "d",
+        "data": [
+          2318.8405797101445,
+          0.0,
+          2047.5,
+          0.0,
+          2318.8405797101445,
+          1499.5,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "distortion": {
+        "type_id": "opencv-matrix",
+        "rows": 1,
+        "cols": 5,
+        "dt": "d",
+        "data": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "world_to_device": {
+        "type_id": "opencv-matrix",
+        "rows": 3,
+        "cols": 4,
+        "dt": "d",
+        "data": [
+          -1.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ]
+      },
+      "P": {
+        "type_id": "opencv-matrix",
+        "rows": 3,
+        "cols": 4,
+        "dt": "d",
+        "data": [
+          -2318.8405797101445,
+          0.0,
+          2047.5,
+          859.7010869565217,
+          0.0,
+          -2318.8405797101445,
+          1499.5,
+          374.875,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ]
+      }
+    },
+    "Projector": {
+      "kind": "projector",
+      "image_size": [
+        1481,
+        1482
+      ],
+      "K": {
+        "type_id": "opencv-matrix",
+        "rows": 3,
+        "cols": 3,
+        "dt": "d",
+        "data": [
+          793.6507936507936,
+          0.0,
+          740.0,
+          0.0,
+          793.6507936507936,
+          740.5,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "distortion": {
+        "type_id": "opencv-matrix",
+        "rows": 1,
+        "cols": 5,
+        "dt": "d",
+        "data": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "world_to_device": {
+        "type_id": "opencv-matrix",
+        "rows": 3,
+        "cols": 4,
+        "dt": "d",
+        "data": [
+          -0.7071067811865476,
+          0.7071067811865475,
+          0.0,
+          0.0,
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ]
+      },
+      "P": {
+        "type_id": "opencv-matrix",
+        "rows": 3,
+        "cols": 4,
+        "dt": "d",
+        "data": [
+          -561.1958580845616,
+          561.1958580845615,
+          740.0,
+          185.0,
+          -561.1958580845615,
+          -561.1958580845616,
+          740.5,
+          185.125,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ]
+      }
+    }
+  },
+  "device_transforms": {
+    "camera_000": {
+      "Projector": {
+        "type_id": "opencv-matrix",
+        "rows": 4,
+        "cols": 4,
+        "dt": "d",
+        "data": [
+          0.7071067811865476,
+          -0.7071067811865475,
+          0.0,
+          -0.10606601717798213,
+          0.7071067811865475,
+          0.7071067811865476,
+          0.0,
+          -0.10606601717798211,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

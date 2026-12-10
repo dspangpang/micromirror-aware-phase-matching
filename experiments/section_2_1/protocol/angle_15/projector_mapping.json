@@ -1,0 +1,62 @@
+{
+  "schema": "dmd-sim.diamond-carrier.v1",
+  "logical_dmd_size_wh": [
+    912,
+    1140
+  ],
+  "carrier_texture_size_wh": [
+    1481,
+    1482
+  ],
+  "diamond_native_size_wh": [
+    1824,
+    1140
+  ],
+  "orientation": "plus45",
+  "projector_roll_deg": -45.0,
+  "padding_px": 0,
+  "background_gray": 0,
+  "layout": {
+    "u_min": -569,
+    "v_min": 0
+  },
+  "logical_to_native": {
+    "U": "2*col+(row mod 2)",
+    "V": "row"
+  },
+  "native_to_carrier_homography": [
+    [
+      0.5,
+      -0.5,
+      569.0
+    ],
+    [
+      0.5,
+      0.5,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "carrier_to_native_homography": [
+    [
+      1.0,
+      1.0,
+      -569.0
+    ],
+    [
+      -1.0,
+      1.0,
+      569.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "mapping_sha256": "3746e24a31f8d19f840d3fd48b9b7d7afcb681d3f42df068e4db021ed5463515"
+}

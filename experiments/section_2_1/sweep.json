@@ -1,0 +1,138 @@
+{
+  "baseline": {
+    "period_mm": 0.27047478255837454,
+    "angle_deg": 45.0,
+    "sigma_p": 0.2,
+    "sigma_c": 0.0,
+    "fc_mm": 12.0,
+    "fp_mm": 6.0
+  },
+  "sweeps": {
+    "period_mm": [
+      0.06048,
+      0.09072,
+      0.1512,
+      0.27047478255837454,
+      0.3024,
+      0.6048,
+      0.9072
+    ],
+    "angle_deg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "sigma_p": [
+      0,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.0
+    ],
+    "sigma_c": [
+      0,
+      0.8,
+      1.2,
+      1.6,
+      2.0
+    ],
+    "fc_mm": [
+      8,
+      10,
+      12,
+      14
+    ],
+    "fp_mm": [
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "scene": {
+    "schema": "dmd-sim.scene.v1",
+    "camera": {
+      "resolution": [
+        4096,
+        3000
+      ],
+      "pixel_pitch_um": 3.45,
+      "focal_length_mm": 12.0,
+      "position_m": [
+        0.15,
+        0,
+        -0.25
+      ],
+      "look_at_m": [
+        0.15,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ]
+    },
+    "projector": {
+      "type": "diamond",
+      "resolution": [
+        912,
+        1140
+      ],
+      "pixel_pitch_um": 7.56,
+      "focal_length_mm": 6.0,
+      "position_m": [
+        0,
+        0,
+        -0.25
+      ],
+      "look_at_m": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ]
+    },
+    "render": {
+      "samples": 128,
+      "use_gpu": true,
+      "cycles_device": "",
+      "cycles_device_name": "",
+      "compositor_device": "CPU",
+      "threads": 8,
+      "denoising": false,
+      "pixel_filter": "BOX",
+      "filter_width": 0.01,
+      "save_float_exr": true,
+      "projector_energy": 1.2,
+      "projector_texture_interpolation": "Closest",
+      "bounce_level": "off",
+      "environment_light": {
+        "enabled": false,
+        "strength": 0.0
+      },
+      "projector_psf": {
+        "model": "gaussian",
+        "sigma_px": 0.2,
+        "sigma_unit": "carrier_pixel",
+        "subsamples_per_pixel": 32,
+        "boundary": "constant"
+      }
+    },
+    "capture": {
+      "projector_image_format": "PNG",
+      "save_depth": true,
+      "save_pointcloud": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+Metric,Plane,Left sphere,Right sphere,Step gauge (pooled)
+RMS conventional (mm),0.110,0.095,0.112,0.119
+RMS proposed (mm),0.070,0.061,0.071,0.084
+RMS reduction (%),36.0,36.0,36.7,29.8
+Form conventional (mm),0.768,0.634,0.747,
+Form proposed (mm),0.491,0.409,0.474,
+Form reduction (%),36.0,35.6,36.5,
+Exclusion conventional (%),0.067,0.471,0.507,0.049
+Exclusion proposed (%),0.077,0.378,0.438,0.036

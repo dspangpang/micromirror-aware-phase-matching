@@ -1,0 +1,47 @@
+{
+  "frames": [
+    {
+      "arm": "centre",
+      "index": 0,
+      "sha256": "016f69c8eea2cc2e855ad7e113226c62c88b99ca665897154be69897e12b4ceb"
+    },
+    {
+      "arm": "centre",
+      "index": 1,
+      "sha256": "42c59d1cf4cc85fcfd586fae2b96f3805358e2cd494165c5261d58319a8894c9"
+    },
+    {
+      "arm": "centre",
+      "index": 2,
+      "sha256": "785694fa70556aef00207a343ec5ee511e716cd58c7045cc13ba8b97b89fc636"
+    },
+    {
+      "arm": "centre",
+      "index": 3,
+      "sha256": "a56ca7d4ea4b199220f5572e3c845bb599fadf6690e9bd0df55e9de06f6d2354"
+    },
+    {
+      "arm": "centre",
+      "index": 4,
+      "sha256": "c7fdc052dc03ee65d0a0ba6b241863248d6d16f594def55253e46e160aa8c81d"
+    },
+    {
+      "arm": "centre",
+      "index": 5,
+      "sha256": "564dfada838c56e6cbe738b0d05b00232d1b4ac303d2d752cb4c58e814836cd4"
+    },
+    {
+      "arm": "centre",
+      "index": 6,
+      "sha256": "1800afaf38853e7403cc8bd3380f9c3ba2f432dfb50dd849aba23fb255291f16"
+    },
+    {
+      "arm": "centre",
+      "index": 7,
+      "sha256": "c07128e2b3ea2044f1c2e5f79ffd3da688b81d392614d7e1cd5785e309bec6cb"
+    }
+  ],
+  "white_original": 1,
+  "white_check": null,
+  "nominal_manifest_sha": "ca452bb71525a94dce47de097cb100b9a0652915e16bab0da1db1c213e5f9340"
+}

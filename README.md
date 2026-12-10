@@ -1,0 +1,68 @@
+# Micromirror-aware phase matching for projector-induced error correction in high-precision fringe projection profilometry
+
+Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Qun Hao, and Shaohui Zhang
+
+Assigning fringe phase on the input pixel grid can bias reconstructed depth when the physical micromirror centres lie on a different grid. We model how this mismatch propagates through triangulation and correct it using fringes designed at the mirror centres and four-neighbour phase matching.
+
+![Figure 1. How the mismatch between input pixels and micromirror centres changes the projector ray used in triangulation](assets/figure1.jpg)
+
+[Experiments by figure and table](experiments/README.md) · [Blender environment](blender-sim/PAPER_VERSION.md) · [Measured data](#measured-data)
+
+## Installation and quick start
+
+Run from the repository root on Linux with Python 3.10. Each example writes to a new output directory. The section commands produce the numerical data behind the figures and Table 1.
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r experiments/requirements.txt -e ./code
+python code/verify.py --output build/check
+```
+
+The CPU check prints `PASS` after verifying phase recovery, triangulation and plane fitting. The following CPU example generates the five fringe orientations in Figure 5.
+
+```bash
+python experiments/section_4_2_1/figure5.py --output build/figure5
+```
+
+Compare the nominal and centre-assigned grey levels in `build/figure5/samples.csv`. It contains 175 samples across the five orientations.
+
+## Reproduce the Figure 2 results
+
+Use Blender 4.5.3 LTS with NVIDIA OptiX. Put `blender` on your PATH or set `BLENDER_BIN` to its executable. The scene, plane and pattern settings are included in the checkout.
+
+```bash
+python experiments/section_2_1/run.py --output build/figure2
+```
+
+This generates both fringe sequences, renders new camera images and evaluates Eq. (1) against the reconstructed depth differences. Read `build/figure2/rms.csv` for all 112 comparisons and `points.csv` in the same directory for the 28,672 per-pixel records. [Baseline-only run and optical settings](experiments/section_2_1/README.md)
+
+## Reproduce Table 1
+
+Create a `data/` directory at the repository root and place the [measured experiment ZIP](#measured-data) there. The command reads the original camera frames, calibration and supplied masks, reconstructs all six objects on the CPU, then fits the three gauges.
+
+```bash
+python experiments/section_4_3_2/from_frames.py --data-root data/physical-experiments.zip --output build/measured
+```
+
+The two panels are `build/measured/table1/table1.csv` and `table1_terraces.csv` in the same directory. The same run writes signed residuals and spans for Figure 3, camera-indexed point clouds and detail-region counts for Figure 4, and common validity masks for all six objects. The original evaluation ROIs for Figure 7 are provided in the ZIP. [Gauge fits and table checks](experiments/section_2_2_1/README.md) · [Six-object workflow and outputs](experiments/section_4_3_2/README.md)
+
+## Measured data
+
+| Archive | Use |
+| --- | --- |
+| <!-- drive:physical-experiments.zip -->**physical-experiments.zip** (public link pending)<!-- /drive --> · 1.03 GB | Table 1 and Figures 3, 4 and 7. Includes original images, ROI masks, gauge labels, calibration and recorded SDK point clouds. |
+| <!-- drive:physical-calibration.zip -->**physical-calibration.zip** (public link pending)<!-- /drive --> · 1.34 GB | Ten original calibration poses for studying the calibration separately. |
+
+[Archive SHA-256 checksums](experiments/archives.sha256)
+
+## Repository layout
+
+| Directory | Contents |
+| --- | --- |
+| [`code/`](code/README.md) | Shared Python algorithms for fringe generation, phase decoding, triangulation and gauge fitting |
+| [`blender-sim/`](blender-sim/PAPER_VERSION.md) | Bundled Blender/Cycles simulator and standalone example scenes |
+| [`experiments/`](experiments/README.md) | Paper-specific settings and commands, grouped by section |
+| [`source-data/`](source-data/README.md) | Published numerical values used for comparison |
+
+The commands above read downloaded archives from `data/` and write new results to `build/`. The [Figure 1 overview](assets/figure1.jpg) and [reconstruction tests](tests/) are bundled with the code.

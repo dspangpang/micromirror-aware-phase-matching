@@ -1,0 +1,56 @@
+{
+  "schema": "diamond-dmd.evaluation-source.v1",
+  "date": "2026-11-11",
+  "source_project": "FoSSL",
+  "source_commit": "d12e578eecf5fa4ca53330a2d1792316b7b48e6e",
+  "source_state": "working-tree file hashes are authoritative; includes uncommitted Python port",
+  "files": [
+    {
+      "source": "code/evaluation/gwcam_geometry.py",
+      "destination": "gwcam_geometry.py",
+      "sha256": "f10022c273cb79ccd6b28eb704f8bd6e21f82338e6095a11476689ea7246b9e4",
+      "copy_mode": "byte_identical"
+    },
+    {
+      "source": "code/evaluation/gauge.py",
+      "destination": "gauge.py",
+      "sha256": "32887c24c7ef35542d406fd6eab66b5f6385f656203c25740af38e8c9337ee0a",
+      "copy_mode": "byte_identical"
+    },
+    {
+      "source": "code/evaluation/gauge_inputs.py",
+      "destination": "gauge_inputs.py",
+      "sha256": "49758e93ad8de482f474ce712818c3a85b0e92a89e872c85b3a166970960c4d6",
+      "copy_mode": "byte_identical"
+    },
+    {
+      "source": "code/evaluation/depth.py",
+      "destination": "statistics.py",
+      "source_sha256": "dc7422f35681383eece5da1dc4cbb25e827399c57f00c964b7b55285a4bdfe81",
+      "copy_mode": "identical _statistics function plus standalone adapter"
+    },
+    {
+      "source": "code/evaluate_gauges.py",
+      "destination": "../evaluate.py",
+      "source_sha256": "5c38ad1d23570d730bfb1346d9e59b365d1e85ec4b3914f616604144984b40c6",
+      "copy_mode": "adapted batch entry: local dependencies, All default, XYZ identity and step groups"
+    }
+  ],
+  "sdk_sources": [
+    "evaluation/src/GeometryFitting.cpp",
+    "evaluation/src/CpuOrderStatistics.cpp",
+    "evaluation/src/Iso10360_13.cpp",
+    "evaluation/src/StepHeight.cpp"
+  ],
+  "units": {
+    "core": "meter",
+    "gauge_adapter": "millimeter"
+  },
+  "default_population": "All",
+  "optional_populations": [
+    "D95",
+    "MAD"
+  ],
+  "training_required": false,
+  "sdk_runtime_required": false
+}

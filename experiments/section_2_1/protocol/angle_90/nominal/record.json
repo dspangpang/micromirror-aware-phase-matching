@@ -1,0 +1,148 @@
+{
+  "id": "Fig2/angle_90/nominal",
+  "adapter": "bmp",
+  "sampling": {
+    "seed": 0,
+    "use_animated_seed": false,
+    "adaptive_sampling": false,
+    "samples": 2048,
+    "device": "GPU",
+    "blender_version": "4.5.3 LTS",
+    "denoising": false,
+    "resolution": [
+      4096,
+      3000
+    ]
+  },
+  "device": {
+    "requested_gpu": true,
+    "requested_backend": "",
+    "name_filters": [],
+    "device": "GPU",
+    "backend": "OPTIX",
+    "devices": [
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "attempts": [],
+    "fallback_reason": null,
+    "compositor_device": "CPU"
+  },
+  "frames": [
+    {
+      "texture": "proj_00000.bmp",
+      "projector_sha256": "b861241d32c9469fcceeb3e3248532dd2e30de09b4937248e12f84519db8fc4d",
+      "camera_sha256": "31d10ac75cbb084063d6d3d96fe98e4b193dbf41abf15080b05f197ee0d4ca48"
+    },
+    {
+      "texture": "proj_00001.bmp",
+      "projector_sha256": "166d2046bd09aa595e92892e49309d0a66adcad0918c7c97f598ae0f46b10e37",
+      "camera_sha256": "40c0608d9852fbe1136dfb979195f9fde0efa4cc801da45ba62ab376cc569b06"
+    },
+    {
+      "texture": "proj_00002.bmp",
+      "projector_sha256": "5314d14d330879efe756447d7d919d0cd28cc80928af969eeb68ac98c02ea8dd",
+      "camera_sha256": "f6dd570679857e0990a92cece745c7bf184add792239f1894367f985a3f85af6"
+    },
+    {
+      "texture": "proj_00003.bmp",
+      "projector_sha256": "c5ffaec79d8a135979fe9b158d50f29531b5ed24b91420f1cc8e5323c0027fc0",
+      "camera_sha256": "3eb37f3fba916e92e18c20efd80f26aa8de52eb410e3edd51ceb0c005d6df5ca"
+    },
+    {
+      "texture": "proj_00004.bmp",
+      "projector_sha256": "b7ef0d9f149840353d47209d1226de26675c878cf04a14a703ca8061cc4e7824",
+      "camera_sha256": "6cb4a291b3954020d6fddffba55d85a969876fb3d6f673889266425ac2e836bf"
+    },
+    {
+      "texture": "proj_00005.bmp",
+      "projector_sha256": "cbde7b028885c541ef02e4a9faadb91927c3cda27dc5ccdc7615441b36ea2a2d",
+      "camera_sha256": "9add51852b92f6fcf4b02fa1436ac6bc347705a88d026aab3b273ff87fe20aa1"
+    },
+    {
+      "texture": "proj_00006.bmp",
+      "projector_sha256": "6af869e7df99ba6d2376f59378c0880933ddbd70221eff4bc8b0cf7f80b7db34",
+      "camera_sha256": "4ef3623c53352b00577153b10c25f4b7384c1567a8d073195c4fe1d88a1514e5"
+    },
+    {
+      "texture": "proj_00007.bmp",
+      "projector_sha256": "54b5f176019d21d2c5ce50f90923cfaa1239997485be241e6f9de58ed7c44bde",
+      "camera_sha256": "fd77e9cf6775eef3b35f41f763a51ee47623823cbc122eccbd44d1759f8c3eb6"
+    },
+    {
+      "texture": "proj_00008.bmp",
+      "projector_sha256": "eeffacb6b1867eb89a92dc7995cc6f690138933e3fedbe402c0fca76ee50de28",
+      "camera_sha256": "b99dcfa656fc03965b5b892e487bc4ca7a4f3c3766fa6ec58a2dded63b0d0777"
+    },
+    {
+      "texture": "proj_00009.bmp",
+      "projector_sha256": "32fd289c1993727f7574945d2b680200de68f50700a199304fd0b88e00524dfb",
+      "camera_sha256": "a377df22c5029ad40d62526932df3b6429ecdf5d20e84e9e8209d4ad5498f397"
+    },
+    {
+      "texture": "proj_00010.bmp",
+      "projector_sha256": "8f872b8b1ec04f2460a872584c5fd915599912af34701010366a78b866bcf696",
+      "camera_sha256": "2b23dd22831a2b3d1cb5610cc923863947c93fa706d893b80ef4f6f88515af15"
+    },
+    {
+      "texture": "proj_00011.bmp",
+      "projector_sha256": "012576c2d82bddd5518e12044167fcf0e9750bef4543bb533af5794c75862fd9",
+      "camera_sha256": "4026224582aed7513243c23bd3f2e6e6b82a1bc0b8b459fb3ed05058a45e2523"
+    },
+    {
+      "texture": "proj_00012.bmp",
+      "projector_sha256": "fe3a5263f2914bfc9685652efa722a5616c4e83b2940875c40d0bf0d2c18aefa",
+      "camera_sha256": "dfacc571a8a3188c990fb873dbfc316dea01575e2767644c35e9172d9b0dedb7"
+    },
+    {
+      "texture": "proj_00013.bmp",
+      "projector_sha256": "c939349b89fe2bbbec330d6380a8a85fb59e332111bf81eb0dcec20559d2e5b3",
+      "camera_sha256": "5bc82da4d54d5b7799ce86b8e450dcd1e67f223095348ac4e8d81c25b19995af"
+    },
+    {
+      "texture": "proj_00014.bmp",
+      "projector_sha256": "719d51f684db4380938293f57c398b327f7782c582b8d6a6df76033d0c3344ab",
+      "camera_sha256": "ee868204a7aac2328f65f7a57986e383ad665374094fa501659ce5ee77bb5802"
+    },
+    {
+      "texture": "proj_00015.bmp",
+      "projector_sha256": "20d9720e008f07227a520fff568ea4d3e5de0502306f1de205be4718229f146f",
+      "camera_sha256": "6c564283a171b07782c815a44050d858ca5d3082d0ae3f2156377db6db286ccf"
+    },
+    {
+      "texture": "proj_00016.bmp",
+      "projector_sha256": "61f428e604c137ec4b6903bd42c4df4131677f19c265de6d5c306e17013b7bd9",
+      "camera_sha256": "ba5a315b1c2bc4175452d6b6dd3021275f1c43988807917d71a34dc20835f16c"
+    },
+    {
+      "texture": "proj_00017.bmp",
+      "projector_sha256": "f98d484269897f2c1e52880801f3a310c8321db07a7b015018bff902b69cb2be",
+      "camera_sha256": "5682511e59457a4e9011724767fca2a5795fc88a4ecec3a6a253fd81a5704dc7"
+    },
+    {
+      "texture": "proj_00018.bmp",
+      "projector_sha256": "503e364c6c8a1b719a5fb0c507014c8a609445aa63449d126ec6126209f715e6",
+      "camera_sha256": "4fa7b554147ba7ad560392607971d7ab220e17955623213e24437cf01e3d5558"
+    },
+    {
+      "texture": "proj_00019.bmp",
+      "projector_sha256": "aabf9c890dd27a009e4ce74bcf8f1de8cf7450b3a7cddad41e9cd9c3e09d6b22",
+      "camera_sha256": "d2b377a748678a0e1ccc349f8a28a3d640df6f5f7786b983919013d561b8c4f5"
+    },
+    {
+      "texture": "proj_00020.bmp",
+      "projector_sha256": "d1b96ae322aa112c75d916baa9d3fa9fdf0f02576e248377ccc32ddd687b92f4",
+      "camera_sha256": "756b93336152aeb81666e3ce3dc3fa0a5412b26661a89950148c0881557a259b"
+    },
+    {
+      "texture": "proj_00021.bmp",
+      "projector_sha256": "fc550e0379a20032eb5784feb2a7fbe503c245c17307b8f9ce219d3960c77d46",
+      "camera_sha256": "2144c986bed1948b57cfb63b9f699a164255d3e0fc67f2b006964e3f34c7e44c"
+    },
+    {
+      "texture": "proj_00022.bmp",
+      "projector_sha256": "9f83291d57c33372d7871e820259d17a32d995e18e28e58cb195c0f966217f01",
+      "camera_sha256": "f7cd2f29976f07b642530d1a3b6794037bc925d04dafadc19343551720346bd6"
+    }
+  ],
+  "original_manifest_sha256": "868cfb15c92cebc816297ac77fe5bfeffe326fa777e5dc56d43cb2bb0085e8b3"
+}
