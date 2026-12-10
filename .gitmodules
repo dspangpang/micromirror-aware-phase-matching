@@ -1,0 +1,3 @@
+[submodule "blender-sim"]
+	path = blender-sim
+	url = https://github.com/dspangpang/dmd-structured-light-sim.git

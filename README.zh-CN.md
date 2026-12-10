@@ -8,9 +8,18 @@ Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Shenzhen Lv, Qun Hao, and Shaohui
 
 ![图 1. 输入像素与微镜中心的位置错配如何改变三角测量所用的投影光线](assets/figure1.jpg)
 
-[按论文图表查找实验](experiments/README.md) · [Blender 仿真环境](blender-sim/PAPER_VERSION.md) · [实物数据下载](#实物数据下载)
+[按论文图表查找实验](experiments/README.md) · [Blender 仿真环境](experiments/BLENDER.md) · [实物数据下载](#实物数据下载)
 
 ## 安装与快速示例
+
+克隆论文代码及其锁定版本的 Blender 仿真器。
+
+```bash
+git clone --recurse-submodules https://github.com/dspangpang/micromirror-aware-phase-matching.git
+cd micromirror-aware-phase-matching
+```
+
+如果已经用 Git 克隆本仓库，在仓库根目录运行 `git submodule update --init --recursive` 即可取得指定版本。图 2 使用 `blender-sim/` 中的仿真器，表 1 只需实物实验 ZIP，在 CPU 上运行。
 
 在 Linux 上使用 Python 3.10，从仓库根目录运行以下命令。每个示例都写入一个新的输出目录。各章节的命令用于计算论文图表对应的数值结果。
 
@@ -63,7 +72,7 @@ python experiments/section_4_3_2/from_frames.py --data-root data/physical-experi
 | 目录 | 内容 |
 | --- | --- |
 | [`code/`](code/README.md) | 条纹生成、相位解码、三角测量和量具拟合的共用 Python 算法 |
-| [`blender-sim/`](blender-sim/PAPER_VERSION.md) | 论文使用的 Blender/Cycles 仿真器和可独立运行的示例场景 |
+| [`blender-sim/`](experiments/BLENDER.md) | 论文锁定的公开 Blender/Cycles 仿真器子模块及独立示例场景 |
 | [`experiments/`](experiments/README.md) | 按论文章节组织的实验参数与复现命令 |
 | [`source-data/`](source-data/README.md) | 用于核对重算结果的论文参考数值 |
 

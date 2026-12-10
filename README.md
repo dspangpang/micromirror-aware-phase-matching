@@ -8,9 +8,18 @@ Assigning fringe phase on the input pixel grid can bias reconstructed depth when
 
 ![Figure 1. How the mismatch between input pixels and micromirror centres changes the projector ray used in triangulation](assets/figure1.jpg)
 
-[Experiments by figure and table](experiments/README.md) · [Blender environment](blender-sim/PAPER_VERSION.md) · [Measured data](#measured-data)
+[Experiments by figure and table](experiments/README.md) · [Blender environment](experiments/BLENDER.md) · [Measured data](#measured-data)
 
 ## Installation and quick start
+
+Clone the repository together with the pinned Blender simulator.
+
+```bash
+git clone --recurse-submodules https://github.com/dspangpang/micromirror-aware-phase-matching.git
+cd micromirror-aware-phase-matching
+```
+
+In an existing Git checkout, run `git submodule update --init --recursive` from the repository root. The Figure 2 workflow uses the simulator in `blender-sim/`. Table 1 runs on the CPU with the measured experiment ZIP.
 
 Run from the repository root on Linux with Python 3.10. Each example writes to a new output directory. The section commands produce the numerical data behind the figures and Table 1.
 
@@ -63,7 +72,7 @@ The two panels are `build/measured/table1/table1.csv` and `table1_terraces.csv` 
 | Directory | Contents |
 | --- | --- |
 | [`code/`](code/README.md) | Shared Python algorithms for fringe generation, phase decoding, triangulation and gauge fitting |
-| [`blender-sim/`](blender-sim/PAPER_VERSION.md) | Bundled Blender/Cycles simulator and standalone example scenes |
+| [`blender-sim/`](experiments/BLENDER.md) | Pinned public Blender/Cycles simulator and standalone example scenes |
 | [`experiments/`](experiments/README.md) | Paper-specific settings and commands, grouped by section |
 | [`source-data/`](source-data/README.md) | Published numerical values used for comparison |
 
