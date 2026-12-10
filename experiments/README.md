@@ -17,7 +17,7 @@ The numbering follows manuscript revision `d176951`. Start from the repository r
 | Section | Figure or method | Input and entry point |
 | --- | --- | --- |
 | §§4.1.1–4.1.2 · §4.3.1 · §S1 | Optical mixing, triangulation and plane validation | [Optical model](section_2_1/optical_model.py) · [depth-bias calculation](section_2_1/reduce.py) · [Figure 2 experiment](section_2_1/README.md) |
-| §4.2.1 | Fig. 5 · Digital phase assignment | Generate the digital fringe samples for five orientations on the CPU. [Figure 5 workflow](section_4_2_1/README.md) |
+| §4.2.1 | Fig. 5 · Digital phase assignment | Compute the first-frame maps and physical-mirror profiles for five orientations on the CPU. [Figure 5 workflow](section_4_2_1/README.md) |
 | §4.2.2 | Fig. 6 · Four-neighbour coordinate recovery | Use the 22.5° condition from §S3 to recompute the measured phases and the two coordinate estimates at the published pixel. [Figure 6 workflow](section_4_2_2/README.md) |
 | §4.3.2 | Fig. 7 · Physical acquisition and evaluation regions | Use the supplied native camera ROIs and white reference frames. Recompute the two clouds, common validity mask and pixel counts for each object. [Raw-frame workflow](section_4_3_2/README.md) |
 | §S2 | Fig. S1 · Candidate-cell selection | The schematic illustrates the [phase grouping](../code/decode/groups.py) and [cell search](../code/decode/search.py). |

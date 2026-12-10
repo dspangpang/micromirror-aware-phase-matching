@@ -1,6 +1,6 @@
 # Micromirror-aware phase matching for projector-induced error correction in high-precision fringe projection profilometry
 
-Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Qun Hao, and Shaohui Zhang
+Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Shenzhen Lv, Qun Hao, and Shaohui Zhang
 
 Assigning fringe phase on the input pixel grid can bias reconstructed depth when the physical micromirror centres lie on a different grid. We model how this mismatch propagates through triangulation and correct it using fringes designed at the mirror centres and four-neighbour phase matching.
 
@@ -25,7 +25,7 @@ The CPU check prints `PASS` after verifying phase recovery, triangulation and pl
 python experiments/section_4_2_1/figure5.py --output build/figure5
 ```
 
-Compare the nominal and centre-assigned grey levels in `build/figure5/samples.csv`. It contains 175 samples across the five orientations.
+The first-frame maps are in `first_frame.csv`. In `profiles.csv`, compare the target sinusoid with the two assigned grey levels at each physical mirror-centre position (`s_over_T`). The profiles use the same 35 mirrors at each of five angles. All three CSV files are written to `build/figure5/`.
 
 ## Reproduce the Figure 2 results
 

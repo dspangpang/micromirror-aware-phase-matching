@@ -1,8 +1,12 @@
 import numpy as np
 
 xy = np.array([(x, y) for y in range(7) for x in range(5)], dtype=int)
-physical = np.column_stack((2*xy[:, 0] + xy[:, 1] % 2, xy[:, 1]))
-nominal = np.column_stack((2*xy[:, 0] + .5, xy[:, 1]))
+def mirror_coordinates(addresses):
+    x, y = addresses.T
+    return np.column_stack((2*x + y % 2, y)), np.column_stack((2*x + .5, y))
+
+
+physical, nominal = mirror_coordinates(xy)
 design_angles = [0., 22.5, 45.]
 period = 6.4  # native grid units; T/a in physical-length notation
 origin = np.array([0., 0.])
@@ -13,10 +17,15 @@ def sequence(points, directions):
     intensity = np.rint(127.5+110*np.sin(phase[:, :, None]+phase_shifts)).astype(int)
     return phase, intensity
 
-def samples(angle):
+def directions_for_angle(angle):
     theta = np.deg2rad([angle, angle+90.])
     directions = np.column_stack((np.cos(theta), np.sin(theta)))
     directions[np.abs(directions)<1e-14] = 0.
+    return directions
+
+
+def samples(angle):
+    directions = directions_for_angle(angle)
     phase, frames = sequence(physical, directions)
     nominal_phase, nominal_frames = sequence(nominal, directions)
     # Sine four-step demodulation; known branches are used only for this schematic.
