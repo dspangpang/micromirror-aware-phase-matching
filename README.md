@@ -51,8 +51,8 @@ The two panels are `build/measured/table1/table1.csv` and `table1_terraces.csv` 
 
 | Archive | Use |
 | --- | --- |
-| <!-- drive:physical-experiments.zip -->**physical-experiments.zip** (public link pending)<!-- /drive --> · 1.03 GB | Table 1 and Figures 3, 4 and 7. Includes original images, ROI masks, gauge labels, calibration and recorded SDK point clouds. |
-| <!-- drive:physical-calibration.zip -->**physical-calibration.zip** (public link pending)<!-- /drive --> · 1.34 GB | Ten original calibration poses for studying the calibration separately. |
+| <!-- drive:physical-experiments.zip -->**physical-experiments.zip** (public link pending)<!-- /drive --> · 496 MB | Table 1 and Figures 3, 4 and 7. Contains 288 original camera frames, native ROI masks, gauge labels, calibrated geometry, projector inputs and capture settings. |
+| <!-- drive:physical-calibration.zip -->**physical-calibration.zip** (public link pending)<!-- /drive --> · 1.33 GB | 430 original calibration frames from ten board poses, with frame order, acquisition settings and projector inputs. |
 
 [Archive SHA-256 checksums](experiments/archives.sha256)
 

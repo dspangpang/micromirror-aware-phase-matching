@@ -28,4 +28,14 @@ python experiments/section_4_3_2/reconstruct.py StepGauge --phase-policy recorde
 
 The single-object command retains its earlier `threshold` default for comparisons. This policy drops pixels below the phase-quality thresholds. The six-object command always selects `recorded`. Available objects are Plane, BallBar, StepGauge, ComplexObject, head and sun.
 
-For Figure 7, the supplied evaluation ROI for each scene is `scenes/<scene>/mask.png` inside the ZIP. Its original white references are `gray_00001.bmp` in each method's capture sequence. The independently reconstructed joint mask is `clouds/<scene>/common.png` under the output directory. The separate calibration ZIP contains the ten calibration views and fit records.
+For Figure 7, the supplied evaluation ROI for each scene is `scenes/<scene>/mask.png` inside the ZIP. Its original white references are `gray_00001.bmp` in each method's capture sequence. The independently reconstructed joint mask is `clouds/<scene>/common.png` under the output directory. The separate calibration ZIP contains the 430 original frames, capture indices, settings and projector inputs for the ten calibration poses.
+
+### Prepare the calibration views
+
+Extract `physical-calibration.zip` under `data/` and run:
+
+```bash
+python experiments/section_4_3_2/prepare_calibration_views.py --data-root data/physical-calibration
+```
+
+This prepares 22 linear-decoder frames and 23 lookup-decoder frames per pose. Table 1 uses the camera and projector geometry supplied with the object captures.

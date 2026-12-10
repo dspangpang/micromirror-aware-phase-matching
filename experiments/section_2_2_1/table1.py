@@ -22,9 +22,13 @@ TARGETS = {"Plane": 1, "BallBar": 2, "StepGauge": 8}
 
 
 @contextmanager
-def measured_data(path):
+def measured_data(path, clouds_root=None):
     """Expose only the point clouds, masks and depth gate needed for the gauge fits."""
+    missing_clouds = ("For raw captures run experiments/section_4_3_2/from_frames.py, "
+                      "or use --clouds-root with its reconstructed clouds.")
     if path.is_dir():
+        if clouds_root is None and not (path / "scenes/Plane/paper/conventional.ply").is_file():
+            raise ValueError(missing_clouds)
         yield path
         return
     if not path.is_file() or not is_zipfile(path):
@@ -39,9 +43,13 @@ def measured_data(path):
         root = Path(tmp)
         members = ["paper/physical_roi_protocol.json"]
         for name in TARGETS:
-            files = ["mask.png", "paper/common.png", "paper/labels.png", "paper/screening.npz"]
-            for method in ("conventional", "proposed"):
-                files.extend([f"paper/{method}.ply", f"paper/{method}_xy_valid.png"])
+            files = ["mask.png", "paper/labels.png"]
+            if clouds_root is None:
+                if f"scenes/{name}/paper/conventional.ply" not in digests:
+                    raise ValueError(missing_clouds)
+                files.extend(["paper/common.png", "paper/screening.npz"])
+                for method in ("conventional", "proposed"):
+                    files.extend([f"paper/{method}.ply", f"paper/{method}_xy_valid.png"])
             members.extend(f"scenes/{name}/{file}" for file in files)
         for relative in members:
             target = root / relative
@@ -194,7 +202,5 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path, help="New result directory")
     parser.add_argument("--clouds-root", type=Path, help="Reconstruction directory containing one subdirectory per object")
     args = parser.parse_args()
-    if args.clouds_root is not None and not args.data_root.is_dir():
-        parser.error("For reconstructed clouds, point --data-root at the extracted object archive.")
-    with measured_data(args.data_root) as data:
+    with measured_data(args.data_root, args.clouds_root) as data:
         run(data, args.output, args.clouds_root)

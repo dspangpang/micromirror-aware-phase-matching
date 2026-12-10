@@ -18,16 +18,10 @@ The [six-object workflow](../section_4_3_2/README.md) reconstructs both methods 
 
 The original-frame workflow and the archived-cloud fit both reproduced the 53 printed numerical cells. The gauge masks matched the archived arrays pixel for pixel.
 
-## Refit existing point clouds
+## Refit the reconstructed point clouds
 
-To refit the archived SDK point clouds, pass the ZIP directly.
-
-```bash
-python experiments/section_2_2_1/table1.py --data-root data/physical-experiments.zip --output build/table1
-```
-
-To refit clouds produced by the public reconstruction, supply the extracted data directory and the fresh clouds.
+After the six-object workflow completes, use its reconstructed clouds together with the raw archive's ROI masks and labels:
 
 ```bash
-python experiments/section_2_2_1/table1.py --data-root data/physical-experiments --clouds-root build/measured/clouds --output build/refit
+python experiments/section_2_2_1/table1.py --data-root data/physical-experiments.zip --clouds-root build/measured/clouds --output build/refit
 ```
