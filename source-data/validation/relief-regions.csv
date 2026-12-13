@@ -1,0 +1,4 @@
+scene,x0,y0,x1_exclusive,y1_exclusive,common_pixels
+ComplexObject,2592,1570,2820,1790,46520
+head,2600,1710,2780,1890,32400
+sun,2855,1880,3065,2090,44100

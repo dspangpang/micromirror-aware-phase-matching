@@ -1,0 +1,48 @@
+{
+  "status": "VERIFIED",
+  "roi_definition": "Individual visible caps traced against the mounts in the common camera reference",
+  "pixel_identity": "Native camera xy, zero-based; full raster label IDs 0=left, 1=right, 255=background",
+  "checks": [
+    "Native depth and XYZ point products independently reproduced the two trial selections and both MAD masks.",
+    "RMS recalculated from radial LS residuals and shell width from the minimum-zone centre and extremal radii at jointly retained pixels.",
+    "Rounded values match the editable figure annotations."
+  ],
+  "results": [
+    {
+      "sphere": "left",
+      "roi": 187007,
+      "common_valid": 187007,
+      "common_retained": 185440,
+      "methods": {
+        "Typical": {
+          "rms_mm": 0.09546741786692242,
+          "shell_thickness_mm": 0.6343821087355401,
+          "independent_exclusions": 881
+        },
+        "Proposed": {
+          "rms_mm": 0.061103247723890475,
+          "shell_thickness_mm": 0.40862046320548373,
+          "independent_exclusions": 707
+        }
+      }
+    },
+    {
+      "sphere": "right",
+      "roi": 151975,
+      "common_valid": 151975,
+      "common_retained": 150561,
+      "methods": {
+        "Typical": {
+          "rms_mm": 0.11211061598034928,
+          "shell_thickness_mm": 0.7470429452154121,
+          "independent_exclusions": 771
+        },
+        "Proposed": {
+          "rms_mm": 0.07091811877452418,
+          "shell_thickness_mm": 0.4742048140360815,
+          "independent_exclusions": 665
+        }
+      }
+    }
+  ]
+}

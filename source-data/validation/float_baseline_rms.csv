@@ -1,0 +1,2 @@
+condition,mode,n,eq1_rms_mm,blender_rms_mm,discrepancy_rms_mm
+baseline,float,256,0.09136640840802564,0.09123922148876022,0.0003360582587394291

@@ -1,0 +1,199 @@
+{
+  "analysis": "Paired prediction on the S2 plane; nominal minus centre assignment at each camera pixel.",
+  "analysis_sha256": "68c069802517c7d42d62e1c87f18a04e7aa95ebdab1228944f1152231f3dc8bf",
+  "coordinates": "Camera-axis depth in mm; differences in native projector units multiplied by mm per native unit.",
+  "csv_sha256": "635c2335799e9707c79be0ae550adb706dd13a8436ee896d6b072b23cd916eec",
+  "diagnostics_by_condition": {
+    "angle_0": {
+      "archived_exact_rms_difference_mm": 0.0,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 7.379619137992677e-11
+    },
+    "angle_15": {
+      "archived_exact_rms_difference_mm": 2.9698465908722937e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.53815906864952e-11
+    },
+    "angle_30": {
+      "archived_exact_rms_difference_mm": 2.9282132274488504e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 7.427078396737841e-11
+    },
+    "angle_60": {
+      "archived_exact_rms_difference_mm": 2.0261570199409107e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 1.075431965702478e-10
+    },
+    "angle_75": {
+      "archived_exact_rms_difference_mm": 2.275957200481571e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.418862829095985e-11
+    },
+    "angle_90": {
+      "archived_exact_rms_difference_mm": 0.0,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 7.379619137992677e-11
+    },
+    "baseline": {
+      "archived_exact_max_abs_mm": 4.996003610813204e-16,
+      "archived_exact_rms_difference_mm": 7.813194535799539e-15,
+      "archived_linear_max_abs_mm": 5.828670879282072e-16,
+      "paired_depth_model_exact_max_abs_mm": 0.0,
+      "paired_depth_model_linear_max_abs_mm": 1.6653345369377348e-16,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.298270404161201e-11
+    },
+    "fc_10": {
+      "archived_exact_rms_difference_mm": 4.996003610813204e-16,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 7.50466633281377e-11
+    },
+    "fc_14": {
+      "archived_exact_rms_difference_mm": 3.6637359812630166e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.312328603210517e-11
+    },
+    "fc_8": {
+      "archived_exact_rms_difference_mm": 2.098321516541546e-14,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.091821657174592e-11
+    },
+    "fp_10": {
+      "archived_exact_rms_difference_mm": 5.620504062164855e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 4.7811504755301826e-11
+    },
+    "fp_4": {
+      "archived_exact_rms_difference_mm": 7.355227538141662e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 1.6349466225307197e-10
+    },
+    "fp_8": {
+      "archived_exact_rms_difference_mm": 2.8727020762175925e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 7.277710378783553e-11
+    },
+    "period_0p06048": {
+      "archived_exact_rms_difference_mm": 1.5265566588595902e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.70964134147556e-11
+    },
+    "period_0p09072": {
+      "archived_exact_rms_difference_mm": 9.71445146547012e-17,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 9.464326544694757e-11
+    },
+    "period_0p1512": {
+      "archived_exact_rms_difference_mm": 2.7478019859472624e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.4956069956732e-11
+    },
+    "period_0p3024": {
+      "archived_exact_rms_difference_mm": 4.2049697057677804e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.577993870773071e-11
+    },
+    "period_0p6048": {
+      "archived_exact_rms_difference_mm": 4.315992008230296e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.044942489959794e-11
+    },
+    "period_0p9072": {
+      "archived_exact_rms_difference_mm": 1.5265566588595902e-16,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 8.077946644924339e-11
+    },
+    "sigma_c_0p8": {
+      "archived_exact_rms_difference_mm": 4.718447854656915e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 6.170720878717617e-11
+    },
+    "sigma_c_1p2": {
+      "archived_exact_rms_difference_mm": 1.2941037130786981e-14,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 4.085108640250468e-11
+    },
+    "sigma_c_1p6": {
+      "archived_exact_rms_difference_mm": 7.042977312465837e-16,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 2.1400756167189172e-11
+    },
+    "sigma_c_2": {
+      "archived_exact_rms_difference_mm": 3.361894096443052e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 1.2389991810302092e-11
+    },
+    "sigma_p_0": {
+      "archived_exact_rms_difference_mm": 7.271960811294775e-15,
+      "partition_error": 6.661338147750939e-16,
+      "spectral_change": 0.0,
+      "step_change_mm": 1.2906342661267445e-10
+    },
+    "sigma_p_0p1": {
+      "archived_exact_rms_difference_mm": 2.525757381022231e-15,
+      "partition_error": 0.0,
+      "spectral_change": 4.0029660424867215e-16,
+      "step_change_mm": 1.0741879608033855e-10
+    },
+    "sigma_p_0p4": {
+      "archived_exact_rms_difference_mm": 1.5508427875232655e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 3.55661958217901e-11
+    },
+    "sigma_p_0p8": {
+      "archived_exact_rms_difference_mm": 6.8506940571755326e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 2.55783567069956e-13
+    },
+    "sigma_p_1": {
+      "archived_exact_rms_difference_mm": 8.860704935075882e-15,
+      "partition_error": 0.0,
+      "spectral_change": 0.0,
+      "step_change_mm": 9.11590749175413e-15
+    }
+  },
+  "numpy_version": "2.2.6",
+  "optical_model": "Unquantized sinusoidal patterns. Positive blur: Fourier orders 18 and 12; zero blur: exact polygon/pixel intersections.",
+  "population": "256 world samples at seed 4107 mapped to nearest pixels with each condition's calibration; repeated pixel indices keep the sample weight of each preselected location.",
+  "python_version": "3.10.20",
+  "ranges_mm": {
+    "linear_minus_exact_rms_mm": [
+      4.331949230609987e-13,
+      0.00012166053144498724
+    ],
+    "predicted_exact_rms_mm": [
+      8.202474227317982e-06,
+      0.15518478746075068
+    ],
+    "predicted_first_order_rms_mm": [
+      8.202474200786718e-06,
+      0.15518572565308048
+    ]
+  },
+  "triangulation": "Jacobian of calibrated depth by central differences at the centre-assignment predicted coordinates; steps 0.001 and 0.01 native unit."
+}

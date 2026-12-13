@@ -1,0 +1,109 @@
+{
+  "schema": "diamond-dmd.theory-checks.v1",
+  "status": "PASS",
+  "rendering_started": false,
+  "scope": "S1 mathematical implementation checks; not a Blender acquisition or image-based model validation",
+  "config_sha256": "81640d6a13b2c23d7f3ab0fec31141ca17625413b3b15885889c621575439cb8",
+  "source_sha256": "291884851653cac8615d168907f030e1c780f8384ae14800a97882b7251a3ac6",
+  "effective_protocol": {
+    "width": 912,
+    "height": 1140,
+    "native_pitch_mm": 0.005345727265770299,
+    "periods_mm": [
+      0.06048,
+      0.09072,
+      0.1512,
+      0.27047478255837454,
+      0.3024,
+      0.6048,
+      0.9072
+    ],
+    "angle_deg": 45.0,
+    "support_periods_native": [
+      11.313708498984761,
+      50.59644256269407,
+      169.7056274847714
+    ],
+    "support_angles_deg": [
+      0.0,
+      45.0,
+      90.0
+    ],
+    "sigma_p": [
+      0.1,
+      0.4,
+      1.0
+    ],
+    "sigma_c": 0.0,
+    "blur_reference_native": 1.4142135623730951,
+    "pixel_width_native": 0.3226876183986229,
+    "pixel_rotation_deg": 17.0,
+    "sample_points_native": [
+      [
+        0.21,
+        0.37
+      ],
+      [
+        0.8,
+        -0.3
+      ],
+      [
+        -0.35,
+        0.6
+      ]
+    ],
+    "spectral_orders": [
+      12,
+      18
+    ],
+    "pixel_quadrature_orders": [
+      16,
+      24
+    ],
+    "gaussian_tail_sigma": 9.0,
+    "tolerances": {
+      "ideal_phase_rad": 1e-09,
+      "ideal_coordinate_mm": 1e-09,
+      "response_absolute": 2e-09,
+      "series_absolute": 1e-10,
+      "quadrature_absolute": 1e-10,
+      "four_step_absolute": 1e-12,
+      "support_weight_absolute": 1e-11,
+      "boundary_absolute": 1e-10,
+      "depth_derivative_relative": 1e-07
+    }
+  },
+  "software": {
+    "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "independent_paths": "Reciprocal-lattice series versus spatial Gaussian support CDFs and rotated-pixel Gauss-Legendre quadrature; separate direct Gaussian quadrature oracle",
+  "ideal_periods": 7,
+  "centres_per_period": 1039680,
+  "support_conditions": 27,
+  "support_rows": 54,
+  "maxima": {
+    "ideal_phase_rad": 3.6168290584726037e-13,
+    "ideal_coordinate_mm": 6.19774428798968e-15,
+    "response_absolute": 1.1102718126509393e-15,
+    "series_absolute": 3.002224531865041e-16,
+    "quadrature_absolute": 4.47545209131181e-16,
+    "four_step_absolute": 2.4425539119559373e-16,
+    "support_weight_absolute": 1.6653345369377348e-15,
+    "boundary_absolute": 2.8609792490763984e-15,
+    "depth_derivative_relative": 1.0704676775913388e-10
+  },
+  "auxiliary": {
+    "support_weight_absolute": 1.6653345369377348e-15,
+    "boundary_absolute": 2.8609792490763984e-15,
+    "depth_derivative_relative": 1.0704676775913388e-10,
+    "boundary_conditions": 9,
+    "depth_derivative_conditions": 27
+  },
+  "products_sha256": {
+    "ideal_centres.csv": "d706404da7ddfa87abf9285dcf8ca0ccfd366fe915547f6d9cc4c73ea1b4eb7a",
+    "support_integrals.csv": "a3db64000127339d2efd4bcea62490dc5496bce308de74f4b8ef12b2afd51e36",
+    "config.json": "81640d6a13b2c23d7f3ab0fec31141ca17625413b3b15885889c621575439cb8"
+  }
+}

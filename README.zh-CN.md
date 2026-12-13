@@ -8,7 +8,7 @@ Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Shenzhen Lv, Qun Hao, and Shaohui
 
 ![图 1. 输入像素与微镜中心的位置错配如何改变三角测量所用的投影光线](assets/figure1.jpg)
 
-[按论文图表查找实验](experiments/README.md) · [Blender 仿真环境](experiments/BLENDER.md) · [实物数据下载](#实物数据下载)
+[按论文图表查找实验](experiments/README.md) · [Blender 仿真环境](experiments/BLENDER.md) · [实物数据下载](#实物数据下载) · [数值验证](source-data/README.md#numerical-checks)
 
 ## 安装与快速示例
 
@@ -74,6 +74,6 @@ python experiments/section_4_3_2/from_frames.py --data-root data/physical-experi
 | [`code/`](code/README.md) | 条纹生成、相位解码、三角测量和量具拟合的共用 Python 算法 |
 | [`blender-sim/`](experiments/BLENDER.md) | 论文锁定的公开 Blender/Cycles 仿真器子模块及独立示例场景 |
 | [`experiments/`](experiments/README.md) | 按论文章节组织的实验参数与复现命令 |
-| [`source-data/`](source-data/README.md) | 用于核对重算结果的论文参考数值 |
+| [`source-data/`](source-data/README.md) | 论文数值表、验证记录和核验脚本 |
 
 实物实验从 `data/` 读取下载的数据包，各复现命令将新结果写入 `build/`。仓库还包含[图 1 原理图](assets/figure1.jpg)和[重建测试](tests/)。

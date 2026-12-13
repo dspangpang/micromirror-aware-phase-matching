@@ -1,0 +1,175 @@
+{
+  "region_source": "Paired white-minus-black camera references. Ball-bar contact traces were fixed before fitting the revised regions.",
+  "contrast_threshold_u8": 10,
+  "coarse_boxes_xyxy": {
+    "Plane": [
+      1200,
+      1150,
+      2900,
+      2000
+    ],
+    "BallBar": [
+      [
+        1510,
+        1250,
+        2120,
+        1900
+      ],
+      [
+        2470,
+        1250,
+        3030,
+        1862
+      ]
+    ],
+    "StepGauge": [
+      1480,
+      1500,
+      2420,
+      1970
+    ]
+  },
+  "edge_erosion_px": {
+    "gauges": 12
+  },
+  "sphere_caps": "Keep the largest foreground component above each sphere's own linearly interpolated sphere-to-mount contact. Coordinates are zero-based in the native camera image.",
+  "roi_revision": "2026-12-09: separate contact boundaries for the two spheres, with the same foreground and edge-erosion rules as the other gauge regions.",
+  "step_boundaries_camera_x": [
+    1530,
+    1653,
+    1763,
+    1870,
+    1974,
+    2078,
+    2180,
+    2278,
+    2378
+  ],
+  "step_boundary_guard_px": 15,
+  "method_comparison": "identical camera pixels in intersection of both valid reconstructions and region",
+  "depth_gate_m": [
+    0.23622398810725903,
+    0.510943450870645
+  ],
+  "depth_gate_source": "common calibration recommended working range, applied identically",
+  "residual_based_removal": false,
+  "nominal_dimensions": null,
+  "ballbar_contact_polylines_xy": [
+    [
+      [
+        1675,
+        1817
+      ],
+      [
+        1710,
+        1838
+      ],
+      [
+        1730,
+        1838
+      ],
+      [
+        1760,
+        1838
+      ],
+      [
+        1790,
+        1839
+      ],
+      [
+        1820,
+        1840
+      ],
+      [
+        1850,
+        1840
+      ],
+      [
+        1870,
+        1838
+      ],
+      [
+        1890,
+        1837
+      ],
+      [
+        1910,
+        1835
+      ],
+      [
+        1930,
+        1832
+      ],
+      [
+        1955,
+        1821
+      ],
+      [
+        1970,
+        1812
+      ],
+      [
+        1995,
+        1791
+      ]
+    ],
+    [
+      [
+        2600,
+        1764
+      ],
+      [
+        2640,
+        1795
+      ],
+      [
+        2660,
+        1797
+      ],
+      [
+        2680,
+        1799
+      ],
+      [
+        2700,
+        1800
+      ],
+      [
+        2730,
+        1802
+      ],
+      [
+        2750,
+        1802
+      ],
+      [
+        2770,
+        1801
+      ],
+      [
+        2790,
+        1801
+      ],
+      [
+        2810,
+        1800
+      ],
+      [
+        2830,
+        1798
+      ],
+      [
+        2850,
+        1793
+      ],
+      [
+        2870,
+        1782
+      ],
+      [
+        2900,
+        1759
+      ]
+    ]
+  ]
+}

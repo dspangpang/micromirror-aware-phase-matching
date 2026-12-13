@@ -8,7 +8,7 @@ Assigning fringe phase on the input pixel grid can bias reconstructed depth when
 
 ![Figure 1. How the mismatch between input pixels and micromirror centres changes the projector ray used in triangulation](assets/figure1.jpg)
 
-[Experiments by figure and table](experiments/README.md) · [Blender environment](experiments/BLENDER.md) · [Measured data](#measured-data)
+[Experiments by figure and table](experiments/README.md) · [Blender environment](experiments/BLENDER.md) · [Measured data](#measured-data) · [Numerical checks](source-data/README.md#numerical-checks)
 
 ## Installation and quick start
 
@@ -74,6 +74,6 @@ The two panels are `build/measured/table1/table1.csv` and `table1_terraces.csv` 
 | [`code/`](code/README.md) | Shared Python algorithms for fringe generation, phase decoding, triangulation and gauge fitting |
 | [`blender-sim/`](experiments/BLENDER.md) | Pinned public Blender/Cycles simulator and standalone example scenes |
 | [`experiments/`](experiments/README.md) | Paper-specific settings and commands, grouped by section |
-| [`source-data/`](source-data/README.md) | Published numerical values used for comparison |
+| [`source-data/`](source-data/README.md) | Numerical tables, validation records and a script to check the results |
 
 The commands above read downloaded archives from `data/` and write new results to `build/`. The [Figure 1 overview](assets/figure1.jpg) and [reconstruction tests](tests/) are bundled with the code.

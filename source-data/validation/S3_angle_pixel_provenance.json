@@ -1,0 +1,331 @@
+{
+  "0": {
+    "receipt_sha256": "a625c48d91c8d440d3b9221ebe395143cfb5bf5894204c390c1fbc921b8455de",
+    "same_input_array_sha256": "fe30857fa4f8dedf3f8b28299292dbaf9749b76453fe0f545e832b5b7c82cd07",
+    "source_sha256": {
+      "truth.npz": "fdb0d654356a037b13aaf1be98717a5cea59bd68bb27c2d4685fc54a5e7486d7",
+      "ReferenceLUT.npz": "8529bebe1e61626f84868690beed2f3d5cbab77efe2c784ae9dde4d2c40a8267",
+      "FourNeighbour.npz": "6f536d5731d51f513b492fbe375f1c581591aea5ffed11a0a3339ce7ade6deb4",
+      "patterns/sequence.json": "aca459137a13aa5cd963d7a4eefca7609bf05e88c492caa5ad39b45187ce891d",
+      "imaging.json": "5fde461e8a31471d6329173e8c796002bad0aeaeef62fce334717d1f8a4ef2c6",
+      "capture.json": "62e194a2c16bf6f3964833782ff66b033bf7e2c36c3b3bcf0ffab0d009b8d361"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 1.180484318548738e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    }
+  },
+  "11.25": {
+    "receipt_sha256": "9b75e1321ac632dacba67e2886e35e712de3bb3c4c92bdbd92f62ff65d7c0454",
+    "same_input_array_sha256": "390f88423e988619ff88dbac84fc53b6011e3b6275d02ffc0a4554b9341c7db7",
+    "source_sha256": {
+      "truth.npz": "0ac3e5862cc54d6611d713e93b973562442e67a3b8eb1f08ec4b6063f9f7595c",
+      "ReferenceLUT.npz": "efc6dd95c01afb62c8de8751f19232f0a00f4e8814edc080a81c83249678c833",
+      "FourNeighbour.npz": "6ce8fb61f1adce0b8123c84ebd7b69c9c5eb15b539d7da6c34bc1cf50cda7b1e",
+      "patterns/sequence.json": "c0400b3574fb6044e2f81333e66075f2837e9ee50a4275ed87a13c84838fea40",
+      "imaging.json": "bb0aa755657b5f3f76915fc00693000626252ba7426e35362ea3b198ab40878e",
+      "capture.json": "fbafc689ad88ab8ae7b2044ba1961baaa24e2443e1b84bbeda0cf0b4dd7a9de6"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 1.97758476261356e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "22.5": {
+    "receipt_sha256": "4b75e62a0b235514b4766284eea55f4f4a6237ed4f2b7b1e97b7cf7a6c25eff0",
+    "same_input_array_sha256": "9606ece3aee21fdc92491722cd132b8e3f6dbb7b9124cf3cc24982e3b18c8d90",
+    "source_sha256": {
+      "truth.npz": "c60f961e8c8977fc0694d2634a1b7f4b0bb3bd057f01a8fd16c4fab1bbf871f2",
+      "ReferenceLUT.npz": "3f11d12347e0b8402412a84e49f09bf08346588115795300a2680cab699f50c1",
+      "FourNeighbour.npz": "ae2717b04697decd7e458aaa4c2795715ea5ba67e77f32b64d1a8590cc714e80",
+      "patterns/sequence.json": "fa86a696db88d9a107f197a29b478098c23f16aeae1a4266bc1d658666bd4d8e",
+      "imaging.json": "fc0997e9894c13a8d03b8fb1a0ba7a51954da559fa1512359272b5add3bd2499",
+      "capture.json": "12a17f3b9f5422dad26353816b3ef594b67ee18d745599384555cb153a628aee"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 2.0816681711721685e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "33.75": {
+    "receipt_sha256": "f7f4c05cdc42975664d7b64596ab9a947d7d737926aa16df6cc293c642b5157f",
+    "same_input_array_sha256": "7d92991368a2794d79d426f7ef9e389456a7d5d00da2d22ff58be7060891f2ae",
+    "source_sha256": {
+      "truth.npz": "43261d6c05ced8f99d81f509c6c943cf6368cdc380d04cb73773cfb8311290c4",
+      "ReferenceLUT.npz": "7a593b14ecdccfa0ab3b9f9ab561f7640a8aed21f667460348c0d9971055cd40",
+      "FourNeighbour.npz": "e230c127ec00a0839e5dcfc68a021e08f4e7a97ec84f8692aa07a51cbed51ca4",
+      "patterns/sequence.json": "eaec5b086ed5bee887c885288f842cb0f03707a96954b608d8a18241ad2085d5",
+      "imaging.json": "9335a821fca4c7d5923c3bd87a7d09539ff661f7c72316053f48755e0ed0166d",
+      "capture.json": "ea572ede4ddeeec59895883023e890253be627f78754258551ea9351f29b4c17"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 2.7755575615628914e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "40": {
+    "receipt_sha256": "760a8ca5a171dcad22fc3b8b97bee0f2501ef07047c9558e7fcd7103735954d8",
+    "same_input_array_sha256": "3332084abc066f3ebc338570cc8fe135c4d8cb41907985d86b5f47bcb2e17daa",
+    "source_sha256": {
+      "truth.npz": "dd9304faa8762bbdc5f947490a57c30bd4ca607d85dd3b25ce5bcd8d7a3c51af",
+      "ReferenceLUT.npz": "baa7c06b0dd37cdca0ae157054a4c8f9367d4370ae7598200c481137746f96e7",
+      "FourNeighbour.npz": "48b2af27bb4083e38ff8b0620a6eb33b0d5dc47715bd47cd50a93cc692335039",
+      "patterns/sequence.json": "97c27950176bb37af4309972f4f8d281c375317bdd0d7aa4c601538336f33a72",
+      "imaging.json": "27b75fdc5aff45acb8e499a124d4364e5c193de5b6e12939f14643d6747b3c9f",
+      "capture.json": "91c06fd305892c75956f4b23c0478166caf7273de93c20e6fd2e23b00d5fbcd5"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 2.636779683484747e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "45": {
+    "receipt_sha256": "7a96f8d861917023f82380c327d3215bff0a2d83d349b98a9badcc320a8cb623",
+    "same_input_array_sha256": "19c8ffafe444b591588a2edcdaf58eb028e3d1a5fe63a07b90ab662ade9e18d1",
+    "source_sha256": {
+      "truth.npz": "a5e2ac0a0fa59191de0f4c58956a28d21bbec4269dda2e11aeb5ca85c01e2a45",
+      "ReferenceLUT.npz": "ea02195022b404e2d5d19fd0888a1ee8ac2e43af29e5e9f25ae4a8f746ad3e54",
+      "FourNeighbour.npz": "a1f8c6727778e22440432c1429236ee0ceb7d026dfab6dbea5142c4948bf1350",
+      "patterns/sequence.json": "74bff0272541d3c91f5195dffa8118d6ff9fd1d4e73ef7d927c5942282919efd",
+      "imaging.json": "219f4cddbbaac683d9c46afb35e607ed9cead70e5016b741dce70e8beb5eba58",
+      "capture.json": "c9c3d75d760596088cce66862f5c7d21590787560dee1598a1e229ebd0c7993e"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 1.918292002131904e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "50": {
+    "receipt_sha256": "6b7e55ae28ab96079792c772dd95c67dee61bf691aef2277947bf0e3756bd421",
+    "same_input_array_sha256": "e91d8c56a74562a21f6d45e99e31fcdb61d3759fe9576a61efe360b672cfb64b",
+    "source_sha256": {
+      "truth.npz": "137b33bd4975ea445cf615a3e7883c7e3dac15a212c6a677f2a1780cfb68a289",
+      "ReferenceLUT.npz": "88565c29f6ef9bdaa70f246707653246df035048ebe5dae311b0ab71f9401759",
+      "FourNeighbour.npz": "d6ae14c371c82e691782d5bc2fd905566260d758562fdbc97b62870952924154",
+      "patterns/sequence.json": "8c8295ff4f676f13facca7c9eb2d20bb06d383281c1c80dbf70ac93a80c666f7",
+      "imaging.json": "bbf247786980c084b0aa1c21bb13851b602046709f1c5013016691b96f8a6415",
+      "capture.json": "b99ff7e50ff35de18bbd6a6b6417746955eabc98cf0d7a1c9f8da8c5733eb8d2"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 2.7582103268031233e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "56.25": {
+    "receipt_sha256": "61861831de9c3d1011c5512d13f5ed949789d314f1e4f534a3dcb57bbe8023fc",
+    "same_input_array_sha256": "8f03dab1eb632c985af42fea0cbc234f10d82a311dc310348bbc724133b02ddc",
+    "source_sha256": {
+      "truth.npz": "d7ecbf80704051e184a0c589942c8cbf993bb26182ad7f628bf8bb92c9e7009f",
+      "ReferenceLUT.npz": "194e85e06dced1bbc298ea62bbaa0232cb4998374155f753e3e9ad85fdad0276",
+      "FourNeighbour.npz": "a3a3336e20a69dedd48860c98dc9a40c49f7904becc0d03b1ad948cfb13471b5",
+      "patterns/sequence.json": "b9a7a049aba7de19e498d26132f1655a8bae999ef771babc503947034137b2e9",
+      "imaging.json": "8fe0f7b9c0cfb33266937392cae420e27f07221f3193926d84fdc3cbb977e8a3",
+      "capture.json": "40b0b8bdb6391132e3d7c62925788db08e50dd673010de5c556f168c632fe3ed"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 2.220446049250313e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "67.5": {
+    "receipt_sha256": "bb060d9ee7a156537251a7eb946cab1ed1f26ad8b771801ea5b21048e4ff87a7",
+    "same_input_array_sha256": "96c14466eb9fc174aee19ea2984ce2fb659316dc0d9a650bc1de632c72ed8a79",
+    "source_sha256": {
+      "truth.npz": "5199f3ef38ba3d5a719d87eff02d3679fa97747ecf1d1ee1cd35786de938af16",
+      "ReferenceLUT.npz": "a330bffc18c9467138476cd57bb07d97a0270a749efddcaea235162aa8b0b968",
+      "FourNeighbour.npz": "01e4c84b61ec381d140deb610ff184f8ecfc121ade953764f2309529d5b70fcc",
+      "patterns/sequence.json": "ccf9637fe961ce478682af46fafdd59231b3624e8fd453f8ca13b1efd1557665",
+      "imaging.json": "ae7ba8fb8ceaff4add880c87911bca12ccba3fa9f69a6003f0a70d8612bee6ac",
+      "capture.json": "6d2b906eed108b28d8a5665c261d93e66dccebfcda3a8bd0a4f63553e6f05127"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 2.220446049250313e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "78.75": {
+    "receipt_sha256": "e89cc410fc3875634dc8c2e2dac7b7d16c5c8ca1c902b8a62338e1e308ab4a97",
+    "same_input_array_sha256": "465996e513ece63913cb8e499974bd528f990a77c520da65e574175f1797a048",
+    "source_sha256": {
+      "truth.npz": "0453774dd23ea55cd9aae3a8ce7320915399f77b4c04c857cfd6510014f03426",
+      "ReferenceLUT.npz": "0eaa4a6309c44f3163146b70b2e3fe1759283223c87f368ba2be6a5be65461e3",
+      "FourNeighbour.npz": "669fb7b7c44dfdff8d1de9f73d7e240d76477f19864ebd5b605c45b0aa61c81e",
+      "patterns/sequence.json": "fdab814b89c1b5fd33cbac77b6da5e92fcab5d1d72f0234bf76c464506ecb169",
+      "imaging.json": "17926c5d2b8dbde43fdf8c759759ad43dc688c43f6b7b6d9e3ba7923ab6275d1",
+      "capture.json": "e852574d8eb68bab0f565df3f75aee865ef23eb26eff110ea84434a1842c8902"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 2.3592239273284576e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  },
+  "90": {
+    "receipt_sha256": "0506080fa5460d65085483675b8e108931fe1d8a1b3ed5fbbe737acdb17b0208",
+    "same_input_array_sha256": "4f993b589f7d3b25c34ff657afb1ff2804064432dbee459cdd622adb6d2bda84",
+    "source_sha256": {
+      "truth.npz": "1c4f301aabc3ac6b93a0c74f027d7b57455aa6d352858dabcdfe79bac102bb32",
+      "ReferenceLUT.npz": "7c488c465cd081cd24763afba6bfbf1d81b395f261154f9a148d657b6d07a8f2",
+      "FourNeighbour.npz": "cb6fb433767fc046167d6b05d2033b20e49a70c5a82d5258721fc3af9f44dc4b",
+      "patterns/sequence.json": "4cbc663ed458d8e7232c41c62c931601da7bf95f5d8d23ac02180f8196fe35f3",
+      "imaging.json": "215ab2e39f68b0971b7764534fccc5fc55d033e985b581e5581979698c23f94f",
+      "capture.json": "53c380c022f50dfea4707c52fe13e59bebe6780daa89c30bde0647ce7eb1a45a"
+    },
+    "coordinate_tolerance": 1e-09,
+    "phase_pair_tolerance_rad": 3.7024024484653045e-11,
+    "identity_max_abs_error": 1.3812012646323595e-16,
+    "same_ideal_phase_and_coordinate_classifications": true,
+    "effective_sampling": {
+      "seed": 0,
+      "use_animated_seed": false,
+      "adaptive_sampling": false,
+      "samples": 128,
+      "device": "GPU",
+      "blender_version": "4.5.3 LTS",
+      "denoising": false,
+      "resolution": [
+        4096,
+        3000
+      ]
+    },
+    "same_common_locations_as_first_angle": true
+  }
+}

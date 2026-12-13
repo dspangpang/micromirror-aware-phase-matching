@@ -1,0 +1,56 @@
+{
+  "Plane": {
+    "scene": "Plane",
+    "phase_policy": "recorded",
+    "counts": {
+      "conventional": 672367,
+      "proposed": 672367,
+      "common": 672367
+    }
+  },
+  "BallBar": {
+    "scene": "BallBar",
+    "phase_policy": "recorded",
+    "counts": {
+      "conventional": 338982,
+      "proposed": 338982,
+      "common": 338982
+    }
+  },
+  "StepGauge": {
+    "scene": "StepGauge",
+    "phase_policy": "recorded",
+    "counts": {
+      "conventional": 184743,
+      "proposed": 184743,
+      "common": 184743
+    }
+  },
+  "ComplexObject": {
+    "scene": "ComplexObject",
+    "phase_policy": "recorded",
+    "counts": {
+      "conventional": 510107,
+      "proposed": 510177,
+      "common": 510081
+    }
+  },
+  "head": {
+    "scene": "head",
+    "phase_policy": "recorded",
+    "counts": {
+      "conventional": 1151114,
+      "proposed": 1151178,
+      "common": 1150843
+    }
+  },
+  "sun": {
+    "scene": "sun",
+    "phase_policy": "recorded",
+    "counts": {
+      "conventional": 1651511,
+      "proposed": 1651519,
+      "common": 1651510
+    }
+  }
+}
