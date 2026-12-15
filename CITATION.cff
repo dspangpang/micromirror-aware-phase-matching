@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+type: software
+title: "Micromirror-aware phase matching"
+message: "If you use this code or the accompanying Blender/Cycles simulator in your research, please cite the paper below."
+authors:
+  - name: "Micromirror-aware phase matching contributors"
+repository-code: "https://github.com/dspangpang/micromirror-aware-phase-matching"
+preferred-citation:
+  type: article
+  title: "Micromirror-aware phase matching for projector-induced error correction in high-precision fringe projection profilometry"
+  authors:
+    - family-names: Jia
+      given-names: Zhizhou
+    - family-names: Zhang
+      given-names: Yu
+    - family-names: Ma
+      given-names: Mengyang
+    - family-names: Li
+      given-names: Yuetao
+    - family-names: Lv
+      given-names: Shenzhen
+    - family-names: Hao
+      given-names: Qun
+    - family-names: Zhang
+      given-names: Shaohui
+  journal: arXiv
+  year: 2026
+  doi: "10.48550/arXiv.2612.19703"
+  url: "https://arxiv.org/abs/2612.19703"

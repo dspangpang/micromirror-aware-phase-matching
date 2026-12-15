@@ -6,6 +6,8 @@ Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Shenzhen Lv, Qun Hao, and Shaohui
 
 Assigning fringe phase on the input pixel grid can bias reconstructed depth when the physical micromirror centres lie on a different grid. We model how this mismatch propagates through triangulation and correct it using fringes designed at the mirror centres and four-neighbour phase matching.
 
+If you use this code or the accompanying Blender/Cycles simulator in your research, please cite [our paper (arXiv:2612.19703)](https://arxiv.org/abs/2612.19703). [BibTeX](#citation)
+
 ![Figure 1. How the mismatch between input pixels and micromirror centres changes the projector ray used in triangulation](assets/figure1.jpg)
 
 [Experiments by figure and table](experiments/README.md) · [Blender environment](experiments/BLENDER.md) · [Measured data](#measured-data) · [Numerical checks](source-data/README.md#numerical-checks)
@@ -77,3 +79,19 @@ The two panels are `build/measured/table1/table1.csv` and `table1_terraces.csv` 
 | [`source-data/`](source-data/README.md) | Numerical tables, validation records and a script to check the results |
 
 The commands above read downloaded archives from `data/` and write new results to `build/`. The [Figure 1 overview](assets/figure1.jpg) and [reconstruction tests](tests/) are bundled with the code.
+
+## Citation
+
+```bibtex
+@misc{jia2026micromirror,
+  title         = {Micromirror-aware phase matching for projector-induced error correction in high-precision fringe projection profilometry},
+  author        = {Jia, Zhizhou and Zhang, Yu and Ma, Mengyang and Li, Yuetao and
+                   Lv, Shenzhen and Hao, Qun and Zhang, Shaohui},
+  year          = {2026},
+  eprint        = {2612.19703},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.optics},
+  doi           = {10.48550/arXiv.2612.19703},
+  url           = {https://arxiv.org/abs/2612.19703}
+}
+```

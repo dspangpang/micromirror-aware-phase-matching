@@ -1,5 +1,7 @@
 # Reconstruction algorithms
 
+If you use this code in your research, please cite [our paper (arXiv:2612.19703)](https://arxiv.org/abs/2612.19703). [BibTeX](../README.md#citation)
+
 The paper's Python implementation follows one path from the projected pattern to a surface measurement. Experiment settings, masks and figure commands are listed in the [section index](../experiments/README.md).
 
 | Stage | Implementation | Corresponding result |

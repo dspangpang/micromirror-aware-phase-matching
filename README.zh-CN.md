@@ -6,6 +6,8 @@ Zhizhou Jia, Yu Zhang, Mengyang Ma, Yuetao Li, Shenzhen Lv, Qun Hao, and Shaohui
 
 在条纹投影轮廓术中，当输入像素的位置与实际微镜中心不重合时，按输入像素位置赋相会使重建深度产生偏差。本文建立模型，描述这一位置错配如何通过三角测量传递到深度，并通过微镜中心赋相和四邻域相位匹配校正偏差。
 
+如果你的研究使用了本仓库的代码或配套的 Blender/Cycles 仿真环境，请引用[本文（arXiv:2612.19703）](https://arxiv.org/abs/2612.19703)。[BibTeX](#引用)
+
 ![图 1. 输入像素与微镜中心的位置错配如何改变三角测量所用的投影光线](assets/figure1.jpg)
 
 [按论文图表查找实验](experiments/README.md) · [Blender 仿真环境](experiments/BLENDER.md) · [实物数据下载](#实物数据下载) · [数值验证](source-data/README.md#numerical-checks)
@@ -77,3 +79,19 @@ python experiments/section_4_3_2/from_frames.py --data-root data/physical-experi
 | [`source-data/`](source-data/README.md) | 论文数值表、验证记录和核验脚本 |
 
 实物实验从 `data/` 读取下载的数据包，各复现命令将新结果写入 `build/`。仓库还包含[图 1 原理图](assets/figure1.jpg)和[重建测试](tests/)。
+
+## 引用
+
+```bibtex
+@misc{jia2026micromirror,
+  title         = {Micromirror-aware phase matching for projector-induced error correction in high-precision fringe projection profilometry},
+  author        = {Jia, Zhizhou and Zhang, Yu and Ma, Mengyang and Li, Yuetao and
+                   Lv, Shenzhen and Hao, Qun and Zhang, Shaohui},
+  year          = {2026},
+  eprint        = {2612.19703},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.optics},
+  doi           = {10.48550/arXiv.2612.19703},
+  url           = {https://arxiv.org/abs/2612.19703}
+}
+```
