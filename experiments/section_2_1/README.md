@@ -1,38 +1,48 @@
 # §2.1 · Model validation on a simulated plane
 
-Figure 1 illustrates the coordinate mismatch. Figure 2 compares the depth difference between the nominal and centre-assigned reconstructions to Eq. (1). Methods §§4.1.1–4.1.2 and supplementary §S1 give the optical and geometric model. §4.3.1 specifies the measurement.
-
 ## Figure 2
 
-Run from the repository root with Blender 4.5.3 LTS and an NVIDIA OptiX device. Put Blender on your PATH or select it with `--blender`. The [sweep settings](sweep.json) define the 912 × 1140 logical micromirror array and the simulated 7.56 µm pitch. The [baseline mapping](protocol/baseline/projector_mapping.json) describes the 1481 × 1482 carrier used inside Blender. The [plane model](models/Plane.obj), scene geometry, camera crop, sampling and frame order are included.
+Run the commands from the repository root after [installation](../../README.md#installation-and-quick-start). Use a new directory for each output. To verify the supplied data and redraw the figure on the CPU, run
 
 ```bash
-python experiments/section_2_1/run.py --output build/figure2
+python source-data/verify.py
+python experiments/section_2_1/plot.py --output build/figure2-plot
 ```
 
-1. Generate both fringe assignments on the logical diamond array. Map mirror addresses to the carrier image and verify the projected texture bytes against the registered per-frame digests.
-2. For Figure 2, project 8-bit patterns and render 24 optical settings with 2,048 Cycles samples per pixel. Blender uses the same plane, camera crop, seed 0 and two phase-gradient directions. Four further camera-blur settings operate on the baseline linear camera images. The six sweeps vary period, projector blur, fringe angle, camera blur, camera focal length and projector focal length.
-3. Quantize the filtered camera intensity to 8, 10 and 12 bits or retain floating-point values. At 256 camera positions selected with seed 4107, demodulate both assignments on the common phase branch. Use Eq. (1) for the model prediction and independently triangulate the two reconstructed depths.
-4. Read `points.csv` (28,672 records) and `rms.csv` (112 comparisons). The point table gives depths in mm and the summary table gives RMS in µm. `comparison.json` reports differences from the published source tables. Independent Cycles runs can differ at the last digits and at digitization boundaries.
+The plot uses Times New Roman when available and falls back to Liberation Serif. It exports PDF, PNG, SVG and the complete marker selection. The lines connect numerical predictions without smoothing. Squares show selected Blender reconstructions. Selection depends on position in the sweep and is identical for each camera precision. Shared baselines appear in several panels. All 112 distinct pairs enter the statistics, including points omitted for legibility.
 
-For a shorter run, render the baseline once and evaluate its four additional camera-blur settings. This writes 20 RMS comparisons.
+### Render and evaluate all six sweeps
+
+Use [Blender 4.5.3 LTS and NVIDIA OptiX](../BLENDER.md). Put Blender on PATH, set `BLENDER_BIN` or pass `--blender /path/to/blender`. The [settings](sweep.json) and [carrier mapping](protocol/baseline/projector_mapping.json) specify the 912 × 1140 DLP4500 array, its 7.56 µm mirror pitch and the plane geometry.
+
+```bash
+python experiments/section_2_1/run.py --output build/figure2 --workers 4
+```
+
+1. Evaluate both phase assignments on the logical micromirror array and map the floating-point intensities to the projector carrier. Each path uses two orthogonal four-step sequences and a white field. At 24 optical settings this gives 432 frames. Cycles uses 2,048 samples per pixel, seed 0, no adaptive sampling and no denoising. Four additional camera-blur settings reuse the baseline frames.
+2. Both paths include Gaussian blur. After filtering, apply 8-, 10- or 12-bit camera quantization or retain floating-point values before demodulation. The model uses white-field intensities for scaling. Between rendered settings it uses the baseline white field, remapped when the camera focal length changes. Depth reconstructions never enter the model prediction.
+3. Subtract the micromirror-centre reconstruction from the input-pixel reconstruction. Evaluate this depth difference and the Eq. (1) prediction over the same 30 mm × 30 mm region. Weight each camera pixel by its fractional contribution to the area, including partially covered edge pixels.
+4. The six panels vary fringe period, phase-gradient orientation, projector blur, camera blur, projector focal length and camera focal length. The dense scan contains 3,594 distinct settings per camera precision. Only 28 settings per precision have paired Blender results. The common baseline counts once in each set of comparisons.
+
+Projector inputs are linear floating-point EXR textures. The request field `capture.projector_image_format` controls the auxiliary PNG camera images. Evaluation reads `camera_000_float.exr` for every frame.
+
+### Outputs and checks
+
+| File | Interpretation |
+| --- | --- |
+| `paired_112.csv` | One row per setting and camera precision. The mean and maximum absolute differences between the two RMS values are 0.126 and 0.277 µm in the [reference data](../../source-data/figure2/). |
+| `curves.csv` | Dense model samples in panel coordinates, including the repeated baseline. Blender fields are populated only at rendered or derived validation settings. `area_um` is the model ordinate. |
+| `marker_selection.csv` | All 132 panel positions, with 112 displayed squares representing 92 distinct pairs. |
+| `qa/roi`, `qa/pred`, `qa/obs` | Pixel coordinates, normalized area weights and signed depth-bias maps in µm. Reshape each map to the corresponding weight array. |
+| `verification.json`, `reference.csv`, `numerical_checks.csv` | Aggregate statistics, independent checks at 256 positions per pair and higher-order quadrature checks. The 256 positions are used only for numerical verification. |
+| `comparison.json` | Maximum absolute differences from the supplied paired results, evaluated after computing the new maps. Independent renders can vary slightly near quantizer thresholds. |
+
+Use `--pairs-only` to skip the additional model samples and plotting. To replay existing linear frames without Blender, use `python experiments/section_2_1/run.py --captures build/figure2/captures --output build/figure2-replay`. The replay checks frame hashes, scene, calibration, texture digests and effective sampling. `--reduce-only` reuses the captures in the specified output and replaces its derived files.
+
+## Floating-point baseline
 
 ```bash
 python experiments/section_2_1/run.py --case baseline --output build/figure2-baseline
 ```
 
-To repeat the analysis on completed renders, use the same `--output` and case selection with `--reduce-only`.
-
-## Floating-point baseline
-
-The baseline discussed in §3 and specified in §4.3.1 uses floating-point intensities for both the projector and the camera. Run this experiment separately from the 8-bit projector sweep.
-
-```bash
-python experiments/section_2_1/float_baseline.py --output build/float-baseline
-```
-
-Blender renders both phase assignments at 128 samples per pixel. `points.csv` contains the per-position predictions and reconstructed depth differences in mm, and `rms.json` summarizes them. Compare the 256 positions with the [published floating-point reference](../../source-data/float_baseline_points.csv).
-
-## Full-run comparison
-
-In the 2026-12-10 run with Blender 4.5.3 LTS and RTX 3090 OptiX, all 759 projector inputs matched their recorded digests. Of the 759 new linear camera intensity arrays, 110 matched the archived arrays exactly. The maximum absolute intensity difference across all pixels was 1.401 × 10⁻⁶. Across the 112 RMS comparisons, the largest absolute changes from the published values were 0.04965 µm for Blender and 0.04205 µm for Eq. (1). Within this run, the absolute gap between the model and Blender RMS averaged 0.140 µm and reached 0.603 µm.
+This renders 18 frames. The baseline and four camera-blur settings produce 20 rows in `paired_subset.csv`. The baseline with an unquantized camera gives model and reconstruction RMS values of 97.624 and 97.467 µm. The RMS of their pixelwise difference is 0.187 µm. The [baseline archive](../../source-data/figure2/baseline_float.npz) contains `u` and `v` pixel axes, normalized `weight`, `model_um` and `blender_um` arrays. Compute the pixelwise residual RMS as `sqrt(sum(weight * (model_um - blender_um)**2))`.

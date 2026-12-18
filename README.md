@@ -48,7 +48,7 @@ Use Blender 4.5.3 LTS with NVIDIA OptiX. Put `blender` on your PATH or set `BLEN
 python experiments/section_2_1/run.py --output build/figure2
 ```
 
-This generates both fringe sequences, renders new camera images and evaluates Eq. (1) against the reconstructed depth differences. Read `build/figure2/rms.csv` for all 112 comparisons and `points.csv` in the same directory for the 28,672 per-pixel records. [Baseline-only run and optical settings](experiments/section_2_1/README.md)
+The full run renders 432 linear camera frames at 2,048 samples per pixel with floating-point projection. It writes `build/figure2/Figure2.pdf`, the dense model samples in `curves.csv` and 112 full-area comparisons in `paired_112.csv`. To redraw the figure on the CPU from the published tables, run `python experiments/section_2_1/plot.py --output build/figure2-plot`. [Baseline, camera precision and verification](experiments/section_2_1/README.md)
 
 ## Reproduce Table 1
 

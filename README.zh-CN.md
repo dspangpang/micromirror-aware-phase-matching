@@ -48,7 +48,7 @@ python experiments/section_4_2_1/figure5.py --output build/figure5
 python experiments/section_2_1/run.py --output build/figure2
 ```
 
-该命令生成两种赋相方式的条纹序列，在 Blender 中渲染相机图像，再将式（1）的预测值与两种重建所得的深度差进行比较。`build/figure2/rms.csv` 包含 112 组 RMS 对比，同目录的 `points.csv` 包含 28,672 条逐像素记录。[基准工况的运行方法与光学参数](experiments/section_2_1/README.md)
+完整流程使用浮点投影，每像元采样 2,048 次，渲染 432 帧线性相机图像，输出 `build/figure2/Figure2.pdf`、密集模型扫描表 `curves.csv` 和包含 112 组全区域比较的 `paired_112.csv`。仅从已发布的数据重绘图 2，可在 CPU 上运行 `python experiments/section_2_1/plot.py --output build/figure2-plot`。[基准工况、相机精度与数值核验](experiments/section_2_1/README.md)
 
 ## 复现表 1
 

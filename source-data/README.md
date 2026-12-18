@@ -4,8 +4,8 @@ Use these reference values to check results from the [section workflows](../expe
 
 | Result | Files | Units or convention |
 | --- | --- | --- |
-| Fig. 2 | [Fig2_paired_camera_rms.csv](Fig2_paired_camera_rms.csv), [Fig2_paired_camera_points.csv](Fig2_paired_camera_points.csv) | RMS in µm, signed per-position depth bias in mm, zero-based camera coordinates |
-| §3 · §4.3.1 floating-point baseline | [float_baseline_points.csv](float_baseline_points.csv) | 256 registered camera pixels, predicted and observed bias in mm |
+| Fig. 2 | [Paired values](figure2/paired_112.csv), [model curves](figure2/curves.csv), [marker selection](figure2/marker_selection.csv) | Full-area depth bias in µm, four matched camera precision levels |
+| §§3 and 4.3.1 | [Floating-point baseline maps](figure2/baseline_float.npz), [verification](figure2/verification.json) | Signed depth bias in µm and normalized pixel weights |
 | Fig. 3 and Table 1 | [main_gauge_results.csv](main_gauge_results.csv), [physical_gauge_comparison.csv](physical_gauge_comparison.csv) | Full-precision fits, point counts and reductions |
 | Table 1 as printed | [table1.csv](table1.csv), [table1_terraces.csv](table1_terraces.csv) | Two panels at manuscript precision; RMS and form in mm |
 | Fig. 5 | [figure5_samples.csv](figure5_samples.csv) | 175 digital samples, grey levels and phase references |
@@ -14,12 +14,12 @@ Use these reference values to check results from the [section workflows](../expe
 
 ## Numerical checks
 
-With NumPy and Pillow installed, run `python source-data/verify.py` from the repository root. It checks all 27 data files against [SHA256SUMS](SHA256SUMS), recomputes the Figure 2 RMS comparisons and the floating-point baseline discrepancy, checks the gauge reductions and ball-bar masks, and sums the pixel classes in Figure S2. For an integrity check alone, run `cd source-data && sha256sum -c SHA256SUMS`. To repeat the experiments from the inputs, use the [section workflows](../experiments/README.md).
+With NumPy and Pillow installed, run `python source-data/verify.py` from the repository root. It checks the listed data files against [SHA256SUMS](SHA256SUMS), checks the Figure 2 comparisons and recomputes the floating-point baseline from its pixel maps, checks the gauge reductions and ball-bar masks, and sums the pixel classes in Figure S2. For an integrity check alone, run `cd source-data && sha256sum -c SHA256SUMS`. To repeat the experiments from the inputs, use the [section workflows](../experiments/README.md).
 
 ### Depth bias and optical model
 
-- **Figure 2.** The [validation record](validation/Fig2_paired_camera_validation.json) documents 28 parameter settings and four camera precision levels. The projector uses 8-bit patterns for all 112 cases. Each row in the RMS table summarizes 256 signed depth differences. The absolute difference of the two RMS values and the RMS of paired differences are separate quantities.
-- **Floating-point baseline (§§3 and 4.3.1).** The projector and camera both retain floating-point intensities. The [summary](validation/float_baseline_rms.csv) corresponds to the 256 rows in [float_baseline_points.csv](float_baseline_points.csv). The RMS of the pointwise differences is 0.336058 µm.
+- **Figure 2.** The [six sweeps](../experiments/section_2_1/README.md) share a baseline. The 112 comparisons use floating-point projection and four camera precisions, evaluated over 30 mm × 30 mm. The mean and maximum absolute differences between the two RMS values are 0.126 and 0.277 µm. The unquantized baseline pixelwise residual RMS is 0.187 µm. [Independent pixel checks](figure2/reference.csv) and [quadrature checks](figure2/numerical_checks.csv) test the implementation.
+- **Historical controls.** The earlier [8-bit projection table](Fig2_paired_camera_rms.csv), [point samples](Fig2_paired_camera_points.csv) and [floating-point baseline](float_baseline_points.csv) used 256 positions. These remain available for earlier revisions and are excluded from the full-area results.
 - **Supplementary Note S1.** [Support integrals](validation/S1_support_integrals.csv), [phase diagnostics](validation/S1_phase_checks.csv) and the [verification record](validation/S1_verification.json) document numerical checks of the model implementation. The [first-order depth sweep](validation/S2_first_order_depth_sweep.csv) compares linearized and full triangulation for unquantized patterns at 28 settings. Its [protocol](validation/S2_first_order_depth_sweep_provenance.json) describes the approximation and sampling. The S2 prefix on this pair of files is an experiment identifier.
 
 ### Measured objects

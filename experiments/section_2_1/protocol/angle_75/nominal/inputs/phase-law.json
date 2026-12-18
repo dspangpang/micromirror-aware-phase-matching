@@ -1,0 +1,23 @@
+{
+  "coordinate_domain": "diamond_dmd",
+  "groups": [
+    {
+      "axis": [
+        0.9659258262890683,
+        -0.2588190451025207
+      ],
+      "period_px": 50.59644256269408,
+      "projection_origin": -294.53607332666854,
+      "pattern_design": "diamond_nominal_sine"
+    },
+    {
+      "axis": [
+        0.25881904510252074,
+        0.9659258262890683
+      ],
+      "period_px": 50.59644256269408,
+      "projection_origin": 0.0,
+      "pattern_design": "diamond_nominal_sine"
+    }
+  ]
+}

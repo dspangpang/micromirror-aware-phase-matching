@@ -104,7 +104,7 @@
       ]
     },
     "render": {
-      "samples": 128,
+      "samples": 2048,
       "use_gpu": true,
       "cycles_device": "",
       "cycles_device_name": "",
@@ -131,7 +131,7 @@
     },
     "capture": {
       "projector_image_format": "PNG",
-      "save_depth": true,
+      "save_depth": false,
       "save_pointcloud": false
     }
   }

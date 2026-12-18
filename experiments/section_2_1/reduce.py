@@ -1,144 +1,180 @@
-"""Reduce the fresh Blender linear camera images to the Figure 2 source tables."""
+"""Compare paired bias maps, run independent numerical checks and export Figure 2."""
+
 import csv
 import json
+import os
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
-from PIL import Image
-from scipy.ndimage import gaussian_filter
-from generate import HERE, read
 
 
 def write(path, rows):
     with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
 
 
 def native(points, mapping):
-    v = np.c_[points, np.ones(len(points))] @ np.asarray(mapping["carrier_to_native_homography"]).T
+    v = (
+        np.c_[points, np.ones(len(points))]
+        @ np.asarray(mapping["carrier_to_native_homography"]).T
+    )
     return v[:, :2] / v[:, 2:]
 
-def reduce_case(output, name, cases, cfg):
-    import optical_model as op
-    from patterns import linear_phase_model
-    from io_utils import load_calibration
-    from simulation import read_exr
-    from model_geometry import points_for
-    from capture_checks import verified_capture
 
-    folder = HERE / "protocol" / name
-    captures = output / "captures" / name
-    renders = {}
-    for arm in ("nominal", "centre"):
-        renders[arm] = verified_capture(captures / arm, read(folder / arm / "record.json"))
-    geometry = renders["nominal"] / "calibration.json"
-    geom = read(geometry)
-    if geom != read(renders["centre"] / "calibration.json") or geom != read(folder / "calibration.json"):
-        raise ValueError(f"Optical geometry changed: {name}")
-    mapping = read(folder/"projector_mapping.json")
-    cal = load_calibration(geometry, projector_mapping=folder/"projector_mapping.json")
-    xy, _, jac = points_for(cfg["scene"], geom)
-    seq = read(folder/"nominal/inputs/sequence.json")
-    grad, offset = linear_phase_model(seq)
-    branch = native(op.projector_coordinates(xy, geom), mapping) @ grad.T + offset
-    crop = np.asarray(read(folder/"nominal/inputs/roi.json")["crop"])
-    modes = [(8,"8bit"), (10,"10bit"), (12,"12bit"), (None,"float")]
+def summarize(out, raw, selection, workers, pairs_only):
+    # Each CLI invocation owns its output tree. Workers inherit paths, not cwd.
+    os.environ.update(FIG2_OUTPUT=str(out), FIG2_CAPTURES=str(raw))
+    import area_cameras as cameras
+    import dense as d
+    import matched as m
+    import reference
+    import spot_check
+    from generate import HERE
 
-    def camera(arm, index):
-        return read_exr(renders[arm] / f"proj_{index:05d}/camera_000_float.exr").astype(float)
-    ids = [g["start"]+j for g in seq["groups"] for j in range(4)]
-    indices = read(folder/"indices.json")["frames"]
-    cameras = np.stack([camera("nominal",i) for i in ids] +
-                       [camera(v["arm"],v["index"]) for v in indices])
-    def texture(arm, i):
-        filename = read(folder/arm/"record.json")["frames"][i]["texture"]
-        with Image.open(captures / arm / "textures" / filename) as im:
-            return np.array(im)
-    tex = np.stack([texture("nominal",i) for i in ids] + [texture(v["arm"],v["index"]) for v in indices])
-    support, inverse = op.sensor_points(xy,max(c["parameters"]["sigma_c"] for c in cases))
-    pp = op.projector_coordinates(support,geom)
-    sigma_p = cases[0]["parameters"]["sigma_p"]
-    if sigma_p:
-        response = op.gaussian_aperture(tex, pp, sigma_p, jac)
-    else:
-        y,x = np.indices((seq["height"],seq["width"]))
-        u = x-y//2-mapping["layout"]["u_min"]
-        v = x+(y+1)//2-mapping["layout"]["v_min"]
-        width = (np.array(mapping["carrier_to_native_homography"])[:2,:2]@jac)[0,0]
-        response = op.exact_zero_aperture(tex[:,v,u],native(pp,mapping),width)
-    sx,sy = (support-crop[:2]).T
-    response *= camera("nominal",seq["white_index"])[sy,sx]
-    x,y = (xy-crop[:2]).T
-    data = []
-    def z(phase):
-        uv = op.decode_fpp(phase, grad, offset)
-        tri = op.triangulate(xy,cal.projector_pixels(uv,"diamond_dmd"),**cal.kwargs())
-        if not tri.valid.all(): raise ValueError("Invalid triangulation in the registered sample")
-        return tri.xyz[:,2]*1000
-    for case in cases:
-        s = case["parameters"]["sigma_c"]
-        measured = np.stack([(gaussian_filter(im,s,mode="reflect",truncate=4.) if s else im)[y,x] for im in cameras])
-        signals = op.convolved_samples(response,inverse,s)/255.
-        for bits,mode in modes:
-            def demod(vals):
-                if bits is not None: vals = np.rint(np.clip(vals,0.,1.)*(2**bits-1))
-                return [op.phase_on_branch(a.reshape(2,4,-1),branch) for a in np.split(vals,2)]
-            mi, mc = demod(signals)
-            bi, bc = demod(measured)
-            model = op.one_setting(cal,xy,grad,offset,mc,mi,linearize=True)
-            observed = z(bi)-z(bc)
-            data.extend(dict(condition=case["id"],mode=mode,sample=i,camera_x=cx,camera_y=cy,eq1_bias_mm=m,blender_bias_mm=b)
-                        for i, ((cx,cy),m,b) in enumerate(zip(xy, model, observed)))
-    return data
+    for name in ("obs", "pred", "roi"):
+        (out / "qa" / name).mkdir(parents=True, exist_ok=True)
+    groups = defaultdict(list)
+    for case in d.anchors:
+        if selection is None or case["raw_source"] == selection:
+            groups[case["raw_source"]].append(case)
+    expected = 4 * sum(map(len, groups.values()))
+    reg, extra = m.jobs(m.COUNTS)
+    reg = [job for job in reg if job[2]["raw_source"] in groups]
+    if selection:
+        # The six sweeps share one baseline. A single-case run needs it only once.
+        unique = {}
+        for job in reg:
+            unique.setdefault(job[2]["id"], job)
+        reg = list(unique.values())
+    full = not selection and not pairs_only
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        batches = pool.map(
+            cameras.measure, [(k, v, "float") for k, v in groups.items()]
+        )
+        observations = [row for batch in batches for row in batch]
+        print(f"Reconstructed {len(observations)} image pairs", flush=True)
+        controls = [row for batch in pool.map(m.evaluate, reg) for row in batch]
+        ref = [
+            row for batch in pool.map(reference.check, groups.items()) for row in batch
+        ]
+        write(out / "reference.csv", ref)
+        spot = []
+        allrows = controls.copy()
+        if full:
+            spot = list(pool.map(spot_check.verify, spot_check.PAIRS))
+            assert max(r["max_normalized_intensity_delta"] for r in spot) < 1e-9
+            assert not any(r["quantizer_differences"] for r in spot)
+            write(out / "numerical_checks.csv", spot)
+            for i, rows in enumerate(pool.map(m.evaluate, extra), 1):
+                allrows.extend(rows)
+                if i % 200 == 0:
+                    print("Dense sweep", i, "/", len(extra), flush=True)
 
-def summarize(output, cases, names, sweep):
-    sets = {case["id"]: case["parameters"] for case in cases}
-    points, summary = [], []
-    for name in names:
-        subset = [c for c in cases if c["raw_source"] == name]
-        rows = reduce_case(output, name, subset, sweep)
-        points.extend(rows)
-        groups = defaultdict(list)
-        for r in rows:
-            groups[r["condition"], r["mode"]].append((r["eq1_bias_mm"], r["blender_bias_mm"]))
-        for (condition, camera), samples in groups.items():
-            values = np.asarray(samples, dtype=float) * 1000
-            if values.shape != (256, 2) or not np.isfinite(values).all():
-                raise ValueError(f"Incomplete depth sample at {condition}, {camera}")
-            model, measured = np.sqrt(np.mean(values**2, axis=0))
-            summary.append(dict(condition=condition, **sets[condition], projector_bits=8, camera=camera,
-                                n_samples=len(samples), eq1_rms_um=model, blender_rms_um=measured,
-                                absolute_gap_between_rms_um=abs(model - measured),
-                                rms_pointwise_model_minus_blender_um=np.sqrt(np.mean(np.diff(values, axis=1)**2))))
-        print(f"{name}: reduced", flush=True)
-    write(output / "points.csv", points)
-    write(output / "rms.csv", summary)
-    with (HERE.parents[1] / "source-data/Fig2_paired_camera_rms.csv").open(newline="") as stream:
-        reference = {(r["condition"], r["camera"]): r for r in csv.DictReader(stream)}
-    actual = {(r["condition"], r["camera"]): r for r in summary}
-    required = {(case["id"], mode) for case in cases if case["raw_source"] in names
-                for mode in ("8bit", "10bit", "12bit", "float")}
-    if set(actual) != required or not required <= reference.keys():
-        raise ValueError("Missing RMS comparison")
-    if len(names) == 24 and actual.keys() != reference.keys():
-        raise ValueError("The complete run must cover the published 112 comparisons")
-    report = {"optical_settings": len(names), "comparisons": len(summary), "point_records": len(points)}
-    # References are read only after independent reconstruction and reduction.
-    with (HERE.parents[1] / "source-data/Fig2_paired_camera_points.csv").open(newline="") as file:
-        baseline_points = {(r["condition"], r["mode"], int(r["sample"])): r for r in csv.DictReader(file)}
-    for key in ("eq1_bias_mm", "blender_bias_mm"):
-        differences = []
-        for r in points:
-            published = baseline_points[r["condition"], r["mode"], r["sample"]]
-            if (r["camera_x"], r["camera_y"]) != (int(published["camera_x"]), int(published["camera_y"])):
-                raise ValueError("Registered camera pixel differs from the paper")
-            differences.append(abs(r[key] - float(published[key])))
-        report["max_point_difference_from_paper_" + key] = max(differences)
-    for key in ("eq1_rms_um", "blender_rms_um"):
-        deltas = [abs(row[key] - float(reference[pair][key])) for pair, row in actual.items()]
-        report["max_difference_from_paper_" + key] = max(deltas)
-    gaps = [row["absolute_gap_between_rms_um"] for row in summary]
-    report.update(mean_model_blender_gap_um=float(np.mean(gaps)), max_model_blender_gap_um=max(gaps))
-    (output / "comparison.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps(report, indent=2), flush=True)
+    def key(r):
+        return r["condition"], r["camera"]
+
+    obs = {key(r): r for r in observations}
+    new = {key(r): r for r in controls}
+    assert len(obs) == len(new) == len(ref) == expected
+    assert new.keys() == obs.keys() == {key(r) for r in ref}
+    assert all(abs(r["area_um"] - new[key(r)]["area_um"]) < 1e-9 for r in controls)
+    assert max(r["check_abs_max_um"] for r in observations) < 1e-6
+    replay = max(
+        abs(r["blender_um"] - obs[k]["area_blender_um"]) for k, r in new.items()
+    )
+    ref_err = {
+        s: max(r[s] for r in ref)
+        for s in ("max_model_delta_um", "max_blender_delta_um")
+    }
+    assert replay < 1e-8 and max(ref_err.values()) < 1e-6
+    if "baseline" in groups:
+        with np.load(out / "qa/roi/baseline.npz") as roi:
+            shape = roi["weight"].shape
+            np.savez_compressed(
+                out / "baseline_float.npz",
+                **dict(roi),
+                model_um=np.load(out / "qa/pred/baseline_float.npy").reshape(shape),
+                blender_um=np.load(out / "qa/obs/baseline_float.npy").reshape(shape),
+            )
+    params = {r["id"]: r["parameters"] for r in d.anchors}
+    pairs = []
+    for (cond, cam), r in new.items():
+        pairs.append(
+            dict(
+                condition=cond,
+                projector="float",
+                camera=cam,
+                **params[cond],
+                pixels=r["pixels"],
+                model_rms_um=r["area_um"],
+                blender_rms_um=r["blender_um"],
+                absolute_gap_between_rms_um=r["gap_um"],
+                pixel_residual_rms_um=r["pixel_residual_rms_um"],
+            )
+        )
+    write(out / ("paired_112.csv" if not selection else "paired_subset.csv"), pairs)
+    with (HERE.parents[1] / "source-data/figure2/paired_112.csv").open() as stream:
+        targets = {key(r): r for r in csv.DictReader(stream)}
+    metrics = ("blender_rms_um", "model_rms_um", "pixel_residual_rms_um")
+    deltas = {
+        field: max(abs(r[field] - float(targets[key(r)][field])) for r in pairs)
+        for field in metrics
+    }
+    (out / "comparison.json").write_text(
+        json.dumps(
+            {"pairs": len(pairs), "max_absolute_difference_um": deltas}, indent=2
+        )
+        + "\n"
+    )
+    tables = {}
+    for mode in ["8bit", "10bit", "12bit", "float", "all"]:
+        group = [r for k, r in new.items() if k[1] == mode or mode == "all"]
+        g = np.array([r["gap_um"] for r in group])
+        b = np.array([r["pixel_residual_rms_um"] for r in group])
+        tables[mode] = dict(
+            pairs=len(g),
+            mean_abs_gap_um=g.mean(),
+            max_abs_gap_um=g.max(),
+            max_at=group[np.argmax(g)]["condition"],
+            mean_pixel_residual_rms_um=b.mean(),
+            max_pixel_residual_rms_um=b.max(),
+        )
+    summary = dict(
+        full_area=tables,
+        independent_checks=sum(r["n"] for r in ref),
+        **ref_err,
+        spp=2048,
+        reduced_rms_recheck_um=replay,
+        spot_tests=len(spot),
+    )
+    if full:
+        assert len(allrows) == 4 * (len(reg) + len(extra))
+        summary["max_normalized_intensity_delta"] = max(
+            r["max_normalized_intensity_delta"] for r in spot
+        )
+        summary["distinct_model_settings"] = len(extra) + 28
+        summary["scan"] = {}
+        for col in d.fields:
+            subset = [r for r in allrows if r["parameter"] == col]
+            values = np.array([r["area_um"] for r in subset])
+            assert np.isfinite(values).all() and min(values) > 0
+            grid = {x for i, x, h in reg + extra if d.fields[i] == col}
+            assert all(
+                {r["x"] for r in subset if r["camera"] == n} == grid for _, n in d.modes
+            )
+            summary["scan"][col] = dict(
+                n_per_camera=len(subset) // 4, min_um=values.min(), max_um=values.max()
+            )
+        allrows.sort(
+            key=lambda r: (d.fields.index(r["parameter"]), r["x"], r["camera"])
+        )
+        write(out / "curves.csv", allrows)
+    (out / "verification.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print("Full-area comparison", tables["all"], flush=True)
+    if full:
+        from plot import plot
+
+        plot(out, out)

@@ -1,16 +1,16 @@
 # Reproduce the paper by section
 
-The numbering follows manuscript revision `d176951`. Start from the repository root after [installation](../README.md#installation-and-quick-start). The Blender workflows generate their own camera frames. For all measured results, the [§4.3.2 workflow](section_4_3_2/README.md) takes the original images and masks from one [measured experiment ZIP](../README.md#measured-data).
+Start from the repository root after [installation](../README.md#installation-and-quick-start). The Blender workflows generate their own camera frames. For all measured results, the [§4.3.2 workflow](section_4_3_2/README.md) takes the original images and masks from one [measured experiment ZIP](../README.md#measured-data).
 
 ## Results and discussion
 
 | Section | Result | Input and entry point |
 | --- | --- | --- |
 | §2.1 | Fig. 1 · Geometry of phase-assignment mismatch | View the [geometry diagram](../assets/figure1.jpg) or inspect the [two coordinate assignments](../code/coordinates.py). |
-| §2.1 | Fig. 2 · Predicted and reconstructed depth bias | Generate the projected patterns, render the plane in Blender and compute the six sweeps. [Figure 2 workflow](section_2_1/README.md#figure-2) |
+| §2.1 | Fig. 2 · Predicted and reconstructed depth bias | Render floating-point patterns and evaluate the six sweeps at four matched camera precision levels. [Figure 2 workflow](section_2_1/README.md#figure-2) |
 | §2.2.1 | Table 1 and Fig. 3 · Gauge fits and residuals | Reconstruct from the measured frames and masks. Export both table panels, per-pixel residuals and the annotated plane and sphere spans. [Gauge workflow](section_2_2_1/README.md) |
 | §2.2.2 | Fig. 4 · Ring, face and sunflower reliefs | Generate both reconstructions for each relief and count the jointly valid pixels in the three detail regions. [Relief results](section_2_2_2/README.md) |
-| §3 · §4.3.1 | Floating-point baseline · Per-pixel check of Eq. (1) | Render floating-point fringes and compare the two depth estimates at 256 camera pixels. [Baseline command and outputs](section_2_1/README.md#floating-point-baseline) |
+| §3 · §4.3.1 | Floating-point baseline · Per-pixel check of Eq. (1) | Compare the two bias maps over the full 30 mm × 30 mm region and check the pixelwise residual RMS. [Baseline command and outputs](section_2_1/README.md#floating-point-baseline) |
 
 ## Methods and supplementary material
 

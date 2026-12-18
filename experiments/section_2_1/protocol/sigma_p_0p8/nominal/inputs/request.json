@@ -1,7 +1,7 @@
 {
   "schema": "core-sim.render_request.v1",
   "scene_config": "scene.json",
-  "projector_images": "projector",
+  "projector_images": "float-projection",
   "output_dir": "render",
   "target": {
     "center_world_m": [
