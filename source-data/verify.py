@@ -31,10 +31,6 @@ def check_files():
     print(f"Verified {len(lines)} file checksums.")
 
 
-def rms(values):
-    return math.sqrt(math.fsum(x * x for x in values) / len(values))
-
-
 def compare(actual, expected, context):
     require(math.isclose(actual, float(expected), rel_tol=1e-10, abs_tol=1e-10), context)
 
@@ -113,35 +109,6 @@ def check_depth():
           f"{float(base['pixel_residual_rms_um']):.6f} µm.")
 
 
-
-def check_legacy_depth():
-    groups = defaultdict(list)
-    for r in rows(ROOT / "Fig2_paired_camera_points.csv"):
-        groups[r["condition"], r["mode"]].append(
-            (float(r["eq1_bias_mm"]), float(r["blender_bias_mm"])))
-    info = json.loads((CHECKS / "Fig2_paired_camera_validation.json").read_text())
-    total = info["n_parameter_settings"] * len(info["camera_modes"])
-    require(len(groups) == total, "Figure 2 group count")
-    for r in rows(ROOT / "Fig2_paired_camera_rms.csv"):
-        key = (r["condition"], r["camera"])
-        pairs = groups.pop(key)
-        require(len(pairs) == int(r["n_samples"]) == info["n_samples_per_case"], key)
-        predicted, observed = zip(*pairs)
-        model, blender = 1000 * rms(predicted), 1000 * rms(observed)
-        compare(model, r["eq1_rms_um"], key)
-        compare(blender, r["blender_rms_um"], key)
-        compare(abs(model - blender), r["absolute_gap_between_rms_um"], key)
-        compare(1000 * rms([p - o for p, o in pairs]),
-                r["rms_pointwise_model_minus_blender_um"], key)
-    require(not groups, "Unmatched Figure 2 points")
-    baseline, = rows(CHECKS / "float_baseline_rms.csv")
-    points = list(rows(ROOT / "float_baseline_points.csv"))
-    require(len(points) == int(baseline["n"]), "Floating-point sample count")
-    delta = [float(r["eq1_depth_mm"]) - float(r["blender_depth_mm"]) for r in points]
-    compare(rms(delta), baseline["discrepancy_rms_mm"], "Floating-point baseline")
-    print(f"Historical 256-position controls: {total} comparisons. Floating-point baseline: {1000*rms(delta):.6f} µm.")
-
-
 def check_gauges():
     for r in rows(ROOT / "main_gauge_results.csv"):
         reduction = 100 * (1 - float(r["physical_proposed_mm"]) / float(r["physical_typical_mm"]))
@@ -174,6 +141,5 @@ def check_angles():
 if __name__ == "__main__":
     check_files()
     check_depth()
-    check_legacy_depth()
     check_gauges()
     check_angles()

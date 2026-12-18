@@ -19,7 +19,6 @@ With NumPy and Pillow installed, run `python source-data/verify.py` from the rep
 ### Depth bias and optical model
 
 - **Figure 2.** The [six sweeps](../experiments/section_2_1/README.md) share a baseline. The 112 comparisons use floating-point projection and four camera precisions, evaluated over 30 mm × 30 mm. The mean and maximum absolute differences between the two RMS values are 0.126 and 0.277 µm. The unquantized baseline pixelwise residual RMS is 0.187 µm. [Independent pixel checks](figure2/reference.csv) and [quadrature checks](figure2/numerical_checks.csv) test the implementation.
-- **Historical controls.** The earlier [8-bit projection table](Fig2_paired_camera_rms.csv), [point samples](Fig2_paired_camera_points.csv) and [floating-point baseline](float_baseline_points.csv) used 256 positions. These remain available for earlier revisions and are excluded from the full-area results.
 - **Supplementary Note S1.** [Support integrals](validation/S1_support_integrals.csv), [phase diagnostics](validation/S1_phase_checks.csv) and the [verification record](validation/S1_verification.json) document numerical checks of the model implementation. The [first-order depth sweep](validation/S2_first_order_depth_sweep.csv) compares linearized and full triangulation for unquantized patterns at 28 settings. Its [protocol](validation/S2_first_order_depth_sweep_provenance.json) describes the approximation and sampling. The S2 prefix on this pair of files is an experiment identifier.
 
 ### Measured objects
